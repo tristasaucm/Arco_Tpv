@@ -1,7 +1,7 @@
 #pragma once
 #include "GameState.h"
-#include "SceneObject.h"
-#include "Bow.h"
+class SceneObject;
+class Bow;
 
 class PlayState : public GameState
 {

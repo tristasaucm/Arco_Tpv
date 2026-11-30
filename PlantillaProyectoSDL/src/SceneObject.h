@@ -7,8 +7,14 @@ class SceneObject : public GameObject
 {
 protected:
 	PlayState* getState();
-	SceneObject(PlayState);
-	~SceneObject();
+	void render() const override;
+	bool update(float delta)override;
+	
 public:
-
+	SceneObject(PlayState*);
+	~SceneObject();
+	PlayState* playState;
 };
+PlayState* SceneObject::getState() {
+	return playState;
+}

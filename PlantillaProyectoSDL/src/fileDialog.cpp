@@ -7,7 +7,7 @@
 #include <cstdlib>
 
 #include "game.h"
-#include "gameState.h"
+#include "GameState.h"
 
 FileDialog::FileDialog(GameState* game, std::string basePath)
   : GameObject(game)

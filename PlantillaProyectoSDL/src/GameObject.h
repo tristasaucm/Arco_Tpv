@@ -1,11 +1,17 @@
 #pragma once
 //#include "game.h"
 class Game;
-#include "GameState.h"
+class GameState;
 class GameObject
 {
 protected:
 	Game* game;
-	GameState* GameState;
+	GameState* gameState;
+
 public:
+	virtual ~GameObject();
+	GameObject(GameState* gamestate) : gameState(gamestate) {};
+	virtual void render() const;
+	virtual bool update(float delta);
+	
 };

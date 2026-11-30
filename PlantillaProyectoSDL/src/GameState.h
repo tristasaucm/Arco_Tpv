@@ -15,6 +15,7 @@ public:
 	void getGame() const;
 	void addEventListener(EventHandler* event);
 	void addObject(GameObject* object);
+	GameState* getGame();
 
 private:
 	list<GameObject*> gameObjects;

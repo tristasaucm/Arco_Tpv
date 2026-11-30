@@ -3,13 +3,11 @@
 #include "SceneObject.h"
 #include "gameStateMachine.h"
 #include "texture.h"
+#include <array>
 class Game : private GameStateMachine
 {
+	
 public:
-	Game();
-	~Game();
-	Texture getTextures(TextureName) const;
-	void run();
 	enum TextureName
 	{
 		BOW = 0,
@@ -21,6 +19,15 @@ public:
 		REWARDS,
 		NUM_TEXTURES
 	};
+	Game();
+	~Game();
+	Game* getGame();
+	SDL_Window* getWindow();
+	Texture getTextures(TextureName) const;
+	void run();
+	virtual void render();
+	virtual bool update(float dt);
+	
 private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;

@@ -10,9 +10,7 @@
 #include <string>
 
 #include <SDL3/SDL_dialog.h>
-
-#include "gameObject.h"
-class GameState;
+#include "GameState.h"
 
 /**
  * Cuadro de diálogo de apertura o guardado de archivo.
