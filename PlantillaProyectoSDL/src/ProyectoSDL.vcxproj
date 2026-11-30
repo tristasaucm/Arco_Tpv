@@ -14,6 +14,31 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Bow.h" />
+    <ClInclude Include="Button.h" />
+    <ClInclude Include="EndState.h" />
+    <ClInclude Include="EventHandeler.h" />
+    <ClInclude Include="fileDialog.h" />
+    <ClInclude Include="game.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="gameStateMachine.h" />
+    <ClInclude Include="Label.h" />
+    <ClInclude Include="MainMenuState.h" />
+    <ClInclude Include="PauseState.h" />
+    <ClInclude Include="PlayState.h" />
+    <ClInclude Include="rectangle.h" />
+    <ClInclude Include="SceneObject.h" />
+    <ClInclude Include="texture.h" />
+    <ClInclude Include="vector2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="fileDialog.cpp" />
+    <ClCompile Include="gameStateMachine.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="rectangle.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -97,33 +122,6 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="Arrow.cpp" />
-    <ClCompile Include="Balloon.cpp" />
-    <ClCompile Include="Bow.cpp" />
-    <ClCompile Include="Butterfly.cpp" />
-    <ClCompile Include="game.cpp" />
-    <ClCompile Include="InfoBar.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="MobileObject.cpp" />
-    <ClCompile Include="rectangle.cpp" />
-    <ClCompile Include="SceneObject.cpp" />
-    <ClCompile Include="texture.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Arrow.h" />
-    <ClInclude Include="Balloon.h" />
-    <ClInclude Include="Bow.h" />
-    <ClInclude Include="Butterfly.h" />
-    <ClInclude Include="game.h" />
-    <ClInclude Include="GameObject.h" />
-    <ClInclude Include="InfoBar.h" />
-    <ClInclude Include="MobileObject.h" />
-    <ClInclude Include="rectangle.h" />
-    <ClInclude Include="SceneObject.h" />
-    <ClInclude Include="texture.h" />
-    <ClInclude Include="vector2D.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
