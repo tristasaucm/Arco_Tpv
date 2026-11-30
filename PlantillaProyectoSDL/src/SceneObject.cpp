@@ -1,5 +1,6 @@
 #include "SceneObject.h"
-SceneObject::SceneObject(PlayState* playstate,GameState* game) :GameObject(game)
+#include "PlayState.h"
+SceneObject::SceneObject(PlayState* playstate) :GameObject(playstate)
 {
 	
 	this->playState = playstate;

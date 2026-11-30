@@ -8,6 +8,12 @@ class Game : private GameStateMachine
 {
 	
 public:
+	static constexpr int FRAME_RATE = 30;
+	// Periodo entre actualizaciones en milisegundos
+	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
+	// Tamaño real de la ventana
+	static constexpr int WINDOW_WIDTH = 800;
+	static constexpr int WINDOW_HEIGHT = 600;
 	enum TextureName
 	{
 		BOW = 0,

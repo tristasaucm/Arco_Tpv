@@ -11,7 +11,7 @@ protected:
 	bool update(float delta)override;
 	PlayState* playState;
 public:
-	SceneObject(PlayState*,GameState*);
+	SceneObject(PlayState*);
 	~SceneObject();
 	virtual bool hit(const Rectangle&);
 	

@@ -1,0 +1,38 @@
+#include"Arrow.h"
+#include"game.h"
+#include "PlayState.h"
+using namespace std;
+
+Arrow::Arrow(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState): MobileObject(playState)
+{
+   
+    this->texture = texture;
+    this->posAndDim = posAndDim;
+    this->speed = speed;
+    this->game = game;
+}
+
+void Arrow::render()const
+{
+    texture->renderFrame(posAndDim.to_sdl(), 0, 0);
+}
+bool Arrow::update(float dt)
+{
+    bool ret = MobileObject::update(dt);
+    //if (ret) game->reduceNumFlechas();
+    //if (game->checkCollision(getPunta()))
+    //{
+    //    globosExplotados++;
+    //    game->aumentaPuntuacion(GetCombo());
+    //}
+    return ret;
+}
+//Rectangle Arrow::getPunta()const
+//{
+//    Point2D<> topLeft = Point2D<>(posAndDim.getTopLeftCorner().getX() + (3 * posAndDim.getWidth() / 4), posAndDim.getTopLeftCorner().getY());
+//    return Rectangle(topLeft, posAndDim.getWidth() / 4, posAndDim.getHeight());
+//}
+//int Arrow::GetCombo()const
+//{
+//    return (globosExplotados - 1) * 5;
+//}

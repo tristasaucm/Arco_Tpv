@@ -17,7 +17,7 @@ bool GameState::update(float dt) {
 		}
 	}
 	return false;
-	//True cuando se destruye el estado
+	//True cuando se destruye el estad
 }
 //Metodo Render del Game State
 void GameState::render() const {
