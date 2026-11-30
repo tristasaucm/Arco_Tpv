@@ -7,8 +7,8 @@ using namespace std;
 class GameState
 {
 public:
-	GameState();
-	~GameState();
+	GameState(Game*);
+	virtual ~GameState();
 	bool update(float dt);
 	void render() const;
 	void handleEvent(const SDL_Event& event);

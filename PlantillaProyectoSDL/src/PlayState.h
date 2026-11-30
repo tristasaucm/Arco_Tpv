@@ -1,5 +1,6 @@
 #pragma once
 #include "GameState.h"
+#include "rectangle.h"
 class SceneObject;
 class Bow;
 
@@ -9,7 +10,7 @@ public:
 
 	PlayState();
 	~PlayState();
-	void checkCollision();
+	void checkCollision(Rectangle&);
 private:
 
 protected:

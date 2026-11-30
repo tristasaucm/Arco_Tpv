@@ -12,5 +12,4 @@ public:
 	using Callback = std::function<void()>;
 	void connect(Button::Callback);
 private:
-
 };

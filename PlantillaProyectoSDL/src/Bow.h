@@ -4,9 +4,13 @@
 class Bow : public SceneObject , public EventHandler
 {
 public:
-	Bow();
+	Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate);
 	~Bow();
-
+	void render() const override;
+	bool update(float dt) override;
 private:
+	Rectangle posDim;
+	Texture* texture;
+	int numArrows;
 
 };

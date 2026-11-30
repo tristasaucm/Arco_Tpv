@@ -1,4 +1,7 @@
 #include "GameState.h"
+GameState::GameState(Game* game) {
+	this->game = game;
+}
 //Metodo Update del Game State
 bool GameState::update(float dt) {
 	for (auto it = gameObjects.begin(); it != gameObjects.end();)
@@ -25,6 +28,7 @@ void GameState::render() const {
 }
 void GameState::handleEvent(const SDL_Event& event) {
 	//gestionamos el evento segun lo que sea 
+
 }
 void GameState::addEventListener(EventHandler* event) {
 	eventHandlers.push_back(event);
@@ -34,5 +38,5 @@ void GameState::addObject(GameObject* object) {
 }
 GameState* GameState::getGame() {
 	//TODO
-	return nullptr;
+	return this;
 }

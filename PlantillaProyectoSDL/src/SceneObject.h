@@ -13,6 +13,7 @@ protected:
 public:
 	SceneObject(PlayState*);
 	~SceneObject();
+	virtual bool hit(const Rectangle&);
 	PlayState* playState;
 };
 PlayState* SceneObject::getState() {

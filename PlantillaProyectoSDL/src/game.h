@@ -23,7 +23,7 @@ public:
 	~Game();
 	Game* getGame();
 	SDL_Window* getWindow();
-	Texture getTextures(TextureName) const;
+	Texture* getTextures(TextureName) const;
 	void run();
 	virtual void render();
 	virtual bool update(float dt);

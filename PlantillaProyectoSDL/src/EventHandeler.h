@@ -3,8 +3,7 @@
 class EventHandler
 {
 public:
-	EventHandler();
-	~EventHandler();
+	//Metodo que lleva los eventos
 	virtual void handleEvent(const SDL_Event& event);
 
 private:
