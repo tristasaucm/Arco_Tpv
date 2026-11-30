@@ -1,14 +1,14 @@
 #pragma once
-#include "GameObject.h"
 #include "rectangle.h"
+#include "GameObject.h"
 #include "texture.h"
+#include "PlayState.h"
 class SceneObject : public GameObject
 {
 protected:
-	Rectangle posAndDim;
-	Texture* texture;
-
+	PlayState* getState();
+	SceneObject(PlayState);
+	~SceneObject();
 public:
-	virtual bool hit(const Rectangle&);
 
 };

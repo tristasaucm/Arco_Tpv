@@ -1,14 +1,11 @@
 #pragma once
 //#include "game.h"
 class Game;
+#include "GameState.h"
 class GameObject
 {
 protected:
 	Game* game;
-	
+	GameState* GameState;
 public:
-	virtual void render() const = 0;
-	// Devuelve true si se sale de la pantalla
-	virtual	bool update(float dt) = 0;
-	virtual ~GameObject() {};
 };
