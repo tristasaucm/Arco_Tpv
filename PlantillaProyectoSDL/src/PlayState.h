@@ -8,8 +8,8 @@ class PlayState : public GameState
 {
 public:
 
-	PlayState();
-	~PlayState();
+	//PlayState();
+	//~PlayState();
 	void checkCollision(Rectangle&);
 private:
 

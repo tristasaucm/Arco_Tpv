@@ -3,8 +3,8 @@
 class EndState : public GameState
 {
 public:
-	EndState();
-	~EndState();
+	//EndState();
+	//~EndState();
 
 private:
 

@@ -4,8 +4,8 @@
 class PauseState : public GameState
 {
 public:
-	PauseState();
-	~PauseState();
+	//PauseState();
+	//~PauseState();
 
 private:
 

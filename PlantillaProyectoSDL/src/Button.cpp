@@ -1,5 +1,5 @@
 #include "Button.h"
-Button::Button() {
+Button::Button(Rectangle Pos, Texture* Texture,GameState*gamestate) :Label(Pos,Texture,gamestate){
 }
 Button:: ~Button() {
 

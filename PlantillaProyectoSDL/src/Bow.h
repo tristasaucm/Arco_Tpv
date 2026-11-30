@@ -4,7 +4,7 @@
 class Bow : public SceneObject , public EventHandler
 {
 public:
-	Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate);
+	Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate,GameState* gameState);
 	~Bow();
 	void render() const override;
 	bool update(float dt) override;

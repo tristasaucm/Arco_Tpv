@@ -8,11 +8,10 @@ class GameState
 {
 public:
 	GameState(Game*);
-	virtual ~GameState();
+	virtual ~GameState() = 0;
 	bool update(float dt);
 	void render() const;
 	void handleEvent(const SDL_Event& event);
-	void getGame() const;
 	void addEventListener(EventHandler* event);
 	void addObject(GameObject* object);
 	GameState* getGame();

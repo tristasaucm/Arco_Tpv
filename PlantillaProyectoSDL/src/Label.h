@@ -5,8 +5,8 @@
 class Label : public GameObject
 {
 public:
-	Label(Rectangle Pos, Texture* Texture) : position(Pos), texture(Texture) {};
-	~Label();
+	Label(Rectangle Pos, Texture* Texture,GameState* gamestate);
+	virtual ~Label();
 
 private:
 	Texture* texture;

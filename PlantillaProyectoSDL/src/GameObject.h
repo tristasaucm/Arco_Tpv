@@ -11,10 +11,8 @@ protected:
 public:
 	virtual ~GameObject();
 	GameObject(GameState* gamestate);
-	virtual void render() const;
-	virtual bool update(float delta);
+	virtual void render() const = 0;
+	virtual bool update(float delta)= 0;
 	
 };
-GameObject::GameObject(GameState* gamestate) {
-	this->gameState = gamestate;
-}
+

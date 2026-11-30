@@ -7,7 +7,7 @@ class Button : public Label,public EventHandler
 {
 	
 public:
-	Button ();
+	Button (Rectangle Pos, Texture* Texture,GameState* gamestate);
 	~Button ();
 	using Callback = std::function<void()>;
 	void connect(Button::Callback);
