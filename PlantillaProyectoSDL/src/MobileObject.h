@@ -9,7 +9,7 @@ protected:
 
 
 public:
-	MobileObject(PlayState* PlayState);
+	MobileObject(Vector2D<> speed,Rectangle posAndDim,Texture* texture, PlayState* PlayState);
 	// Devuelve true si se sale de la pantalla
 	bool update(float dt) override;
 };

@@ -3,7 +3,7 @@
 #include "PlayState.h"
 using namespace std;
 
-Arrow::Arrow(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState): MobileObject(playState)
+Arrow::Arrow(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
 {
    
     this->texture = texture;
