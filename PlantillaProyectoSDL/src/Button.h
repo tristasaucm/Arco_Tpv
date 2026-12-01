@@ -13,4 +13,5 @@ public:
 	void connect(Button::Callback);
 	void handleEvent(const SDL_Event& event);
 private:
+	Callback callback;
 };

@@ -128,5 +128,5 @@ void Game::handleEvent()
 }
 void Game::exitGame() {
 	exit = true; 
-	//SDL_QUIT();
+	cout << "salir";
 }

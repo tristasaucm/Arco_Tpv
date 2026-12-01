@@ -6,14 +6,14 @@ Button::Button(Rectangle Pos, Texture* Texture,GameState*gamestate) :Label(Pos,T
 Button:: ~Button() {
 
 }
-void Button::connect(Button::Callback) 
+void Button::connect(Button::Callback cb) 
 {
-
+	callback = cb;
 }
 void Button::handleEvent(const SDL_Event& event)
 {
 	//Miramos si ha hecho click
 	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
-		Callback();
+		callback();
 	}
 }
