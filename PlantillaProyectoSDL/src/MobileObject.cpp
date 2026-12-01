@@ -1,7 +1,12 @@
 #include "MobileObject.h"
 #include "game.h"
 using namespace std;
-MobileObject::MobileObject(PlayState* playState):SceneObject(playState){}
+MobileObject::MobileObject(Vector2D<> speed, Rectangle posAndDim, Texture* texture,PlayState* playState):SceneObject(playState)
+{
+	this->speed = speed;
+	this->posAndDim = posAndDim;
+	this->texture = texture;
+}
 bool MobileObject::update(float dt)
 {
 	posAndDim.move(speed);

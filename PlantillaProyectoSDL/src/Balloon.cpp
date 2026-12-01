@@ -2,7 +2,7 @@
 #include "game.h"
 using namespace std;
 
-Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture, Game* game,PlayState* playState) : color(color),MobileObject(playState)
+Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture, Game* game,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
 {
 	this->texture = texture;
 	this->posAndDim = posAndDim;

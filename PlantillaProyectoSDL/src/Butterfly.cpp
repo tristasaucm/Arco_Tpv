@@ -8,7 +8,7 @@ mt19937 gen1(rd1());
 uniform_real_distribution<float> velRdB(2, 4);
 uniform_real_distribution<float> velRdS(-4, 4);
 
-Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState):MobileObject(playState)
+Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
 {
 	this->texture = texture;
 	this->posAndDim = posAndDim;
