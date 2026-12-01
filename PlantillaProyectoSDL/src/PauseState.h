@@ -9,5 +9,5 @@ public:
 	~PauseState();
 
 private:
-	list<Button*> botones;
+	
 };

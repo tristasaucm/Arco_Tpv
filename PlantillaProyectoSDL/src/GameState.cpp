@@ -2,7 +2,12 @@
 
 GameState::~GameState() 
 {
-
+	for (EventHandler* b : eventHandlers) {
+		delete b;
+	}
+	for (GameObject* b : gameObjects) {
+		delete b;
+	}
 }
 //Metodo Update del Game State
 bool GameState::update(float dt) {
@@ -29,7 +34,7 @@ void GameState::render() const {
 	}
 }
 void GameState::handleEvent(const SDL_Event& event) {
-	//gestionamos el evento segun lo que sea 
+	//gestionamos el evento segun lo que sea problema lo destuimos dentro del boton y se rompe
 	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it)
 	{
 		(*it)->handleEvent(event);

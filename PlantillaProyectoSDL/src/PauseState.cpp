@@ -8,9 +8,8 @@ PauseState::PauseState(Game* game) {
 	// Crear los botones
 	Button* continueBtn = new Button(Rectangle(Point2D<>(300.0f, 200.0f), 100, 50), game->getTextures(game->TEXTOCONTINUAR), this);
 	continueBtn->connect([game]() {
-		game->replaceState(new PlayState(game));
+		game->popState();
 		});
-	botones.push_back(continueBtn);
 	addObject(continueBtn);
 	addEventListener(continueBtn);
 	
@@ -18,12 +17,9 @@ PauseState::PauseState(Game* game) {
 	exitBtn->connect([game]() {
 		game->exitGame();
 		});
-	botones.push_back(exitBtn);
 	addObject(exitBtn);
 	addEventListener(exitBtn);
 }
 PauseState::~PauseState() {
-	for (Button* b : botones) {
-		delete b;
-	}
+	
 }

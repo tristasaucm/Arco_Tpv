@@ -1,5 +1,6 @@
 #include "MainMenuState.h"
 #include "game.h"
+#include "GameState.h"
 #include "PlayState.h"
 using namespace std;
 
@@ -16,20 +17,13 @@ MainMenuState::MainMenuState(Game* game)
 	});
 	addObject(exitBtn);
 	addEventListener(exitBtn);
-	Botones.push_back(exitBtn);
 	Button* playBtn = new Button(Rectangle(Point2D<>(350.0f, 200.0f), 120, 100), game->getTextures(game->TEXTONUEVAPARTIDA), this);
 	playBtn->connect([game]() {
 		game->pushState(new PlayState(game));
 		});
 	addObject(playBtn);
 	addEventListener(playBtn);
-	Botones.push_back(playBtn);
 }
 MainMenuState::~MainMenuState()
 {
-	for (Button* b:Botones) {
-		delete b;
-	}
-	delete bg;
-
 }
