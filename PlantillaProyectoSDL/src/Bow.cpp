@@ -1,6 +1,8 @@
 #include "Bow.h"
 #include"PlayState.h"
-Bow::Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate) :SceneObject(playState) {
+#include "MobileObject.h"
+Bow::Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate) : SceneObject(playstate) {
+	
 	this->game = game;
 	this->numArrows = numArrows;
 	this->texture = texture;

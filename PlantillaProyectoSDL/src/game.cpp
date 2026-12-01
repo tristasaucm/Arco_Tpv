@@ -120,7 +120,7 @@ void Game::handleEvent()
 	SDL_Event event;
 	// Only quit is handled directly, everything else is delegated
 	if (SDL_PollEvent(&event)) {
-		if (event.type == SDL_EVENT_QUIT || (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)) {
+		if (event.type == SDL_EVENT_QUIT ) {
 			exit = true;
 		}	
 		else GameStateMachine::handleEvent(event);

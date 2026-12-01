@@ -1,7 +1,7 @@
 #pragma once
 #include"GameObject.h"
 #include "texture.h"
-#include "Rectangle.h"
+#include "rectangle.h"
 class Label : public GameObject
 {
 public:

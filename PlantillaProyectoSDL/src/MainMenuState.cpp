@@ -8,21 +8,26 @@ MainMenuState::MainMenuState(Game* game)
 {
 	this->game = game;
 	// Crear los botones
-	Label* bg = new Label(Rectangle(Point2D<>(0.0f, 0.0f), game->WINDOW_WIDTH, game->WINDOW_HEIGHT), game->getTextures(game->MENUBACKGROUND), this);
+	Label* bg = new Label(Rectangle(Point2D<>(0.0f, 0.0f), WINDOW_WIDTH, WINDOW_HEIGHT), game->getTextures(game->MENUBACKGROUND), this);
 	addObject(bg);
-	this->bg = bg;
-	Button* exitBtn = new Button(Rectangle(Point2D<>(350.0f, 350.0f), 100, 80), game->getTextures(game->TEXTOSALIR),this );
+	Button* exitBtn = new Button(Rectangle(Point2D<>(350.0f, 400.0f), 100, 80), game->getTextures(game->TEXTOSALIR),this );
 	exitBtn->connect([game]() {
 		game->exitGame();
 	});
 	addObject(exitBtn);
 	addEventListener(exitBtn);
-	Button* playBtn = new Button(Rectangle(Point2D<>(350.0f, 200.0f), 120, 100), game->getTextures(game->TEXTONUEVAPARTIDA), this);
+	Button* playBtn = new Button(Rectangle(Point2D<>(300.0f, 200.0f), 200, 80), game->getTextures(game->TEXTONUEVAPARTIDA), this);
 	playBtn->connect([game]() {
 		game->pushState(new PlayState(game));
 		});
 	addObject(playBtn);
 	addEventListener(playBtn);
+	Button* cargarBtn = new Button(Rectangle(Point2D<>(300.0f, 300.0f), 220, 80), game->getTextures(game->TEXTOCARGARPARTIDA), this);
+	cargarBtn->connect([game]() {
+		game->pushState(new PlayState(game));
+		});
+	addObject(cargarBtn);
+	addEventListener(cargarBtn);
 }
 MainMenuState::~MainMenuState()
 {

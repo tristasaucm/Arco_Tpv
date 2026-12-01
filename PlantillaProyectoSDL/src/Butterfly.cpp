@@ -7,7 +7,8 @@ random_device rd1;
 mt19937 gen1(rd1());
 uniform_real_distribution<float> velRdB(2, 4);
 uniform_real_distribution<float> velRdS(-4, 4);
-
+static constexpr int WINDOW_WIDTH = 800;
+static constexpr int WINDOW_HEIGHT = 600;
 Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
 {
 	this->texture = texture;
@@ -19,9 +20,9 @@ bool Butterfly::update(float dt)
 {
 	posAndDim.move(speed);
 	// Si se sale de la pantalla
-	bool saleDrch = posAndDim.getTopLeftCorner().getX() > game->WINDOW_WIDTH - posAndDim.getWidth();
+	bool saleDrch = posAndDim.getTopLeftCorner().getX() > WINDOW_WIDTH - posAndDim.getWidth();
 	bool saleIzq = posAndDim.getTopLeftCorner().getX() < 0;
-	bool saleAbajo = posAndDim.getTopLeftCorner().getY() > game->WINDOW_HEIGHT - posAndDim.getHeight();
+	bool saleAbajo = posAndDim.getTopLeftCorner().getY() > WINDOW_HEIGHT - posAndDim.getHeight();
 	bool saleArriba = posAndDim.getTopLeftCorner().getY() < 0;
 	//Cambiamos la velocidad si se sale de la pantalla
 	if (saleDrch && speed.getX() > 0) {
@@ -65,7 +66,7 @@ bool Butterfly::update(float dt)
 	}
 	if (frameAnimation < texture->getNumColumns() - 1) frameAnimation++;
 	else {
-		if (animation = 2) animation = 0;
+		if (animation == 2) animation = 0;
 		else if (animation = 3) animation = 1;
 		frameAnimation = 0;
 	}

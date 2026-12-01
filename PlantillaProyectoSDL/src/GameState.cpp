@@ -2,9 +2,6 @@
 
 GameState::~GameState() 
 {
-	for (EventHandler* b : eventHandlers) {
-		delete b;
-	}
 	for (GameObject* b : gameObjects) {
 		delete b;
 	}

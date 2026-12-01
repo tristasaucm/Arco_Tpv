@@ -3,7 +3,7 @@
 class Arrow : public MobileObject
 {
 private:
-	int globosExplotados = 0;
+	//int globosExplotados = 0;
 public:
 	Arrow(Rectangle, Vector2D<>, Texture*, Game*,PlayState* playState);
 

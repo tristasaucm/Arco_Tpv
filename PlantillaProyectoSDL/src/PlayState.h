@@ -11,6 +11,7 @@ public:
 	PlayState(Game* game);
 	~PlayState();
 	void checkCollision(Rectangle&);
+	void handleEvent(const SDL_Event& event) override;
 private:
 
 protected:
