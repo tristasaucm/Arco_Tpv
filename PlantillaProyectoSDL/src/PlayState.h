@@ -2,7 +2,7 @@
 #include "GameState.h"
 #include "rectangle.h"
 class SceneObject;
-class Bow;
+//class Bow;
 
 class PlayState : public GameState
 {
@@ -15,6 +15,6 @@ private:
 
 protected:
 
-	Bow* bow;
+	//Bow* bow;
 	list<SceneObject*> sceneObjects;
 };

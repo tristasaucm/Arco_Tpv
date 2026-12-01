@@ -19,7 +19,7 @@ MainMenuState::MainMenuState(Game* game)
 	Botones.push_back(exitBtn);
 	Button* playBtn = new Button(Rectangle(Point2D<>(350.0f, 200.0f), 120, 100), game->getTextures(game->TEXTONUEVAPARTIDA), this);
 	playBtn->connect([game]() {
-		game->replaceState(new PlayState(game));
+		game->pushState(new PlayState(game));
 		});
 	addObject(playBtn);
 	addEventListener(playBtn);

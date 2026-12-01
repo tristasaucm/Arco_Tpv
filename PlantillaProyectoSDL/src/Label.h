@@ -9,6 +9,7 @@ public:
 	virtual ~Label();
 	void render() const override; 
 	bool update(float dt) override;
+	Rectangle Getpos();
 
 private:
 	Texture* texture;

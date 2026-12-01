@@ -14,6 +14,11 @@ void Button::handleEvent(const SDL_Event& event)
 {
 	//Miramos si ha hecho click
 	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
-		callback();
+		SDL_FPoint clickPos = { event.button.x, event.button.y };
+		SDL_FRect rect = Getpos().to_sdl();
+		if (SDL_PointInRectFloat(&clickPos, &rect)) {
+			callback();
+		}
+		
 	}
 }
