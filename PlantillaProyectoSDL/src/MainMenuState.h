@@ -11,6 +11,7 @@ public:
 
 private:
 	list<Button*> Botones;
+	Label* bg;
 	// Indica cuando se termino el juego
 	bool exit;
 };

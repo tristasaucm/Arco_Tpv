@@ -8,12 +8,13 @@ class PlayState : public GameState
 {
 public:
 
-	//PlayState();
-	//~PlayState();
+	PlayState(Game* game);
+	~PlayState();
 	void checkCollision(Rectangle&);
 private:
 
 protected:
+
 	Bow* bow;
 	list<SceneObject*> sceneObjects;
 };
