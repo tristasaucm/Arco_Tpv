@@ -1,6 +1,8 @@
 #include "GameState.h"
-GameState::GameState(Game* game) {
-	this->game = game;
+
+GameState::~GameState() 
+{
+
 }
 //Metodo Update del Game State
 bool GameState::update(float dt) {
