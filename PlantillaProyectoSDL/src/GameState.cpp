@@ -30,7 +30,10 @@ void GameState::render() const {
 }
 void GameState::handleEvent(const SDL_Event& event) {
 	//gestionamos el evento segun lo que sea 
-
+	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it)
+	{
+		(*it)->handleEvent(event);
+	}
 }
 void GameState::addEventListener(EventHandler* event) {
 	eventHandlers.push_back(event);

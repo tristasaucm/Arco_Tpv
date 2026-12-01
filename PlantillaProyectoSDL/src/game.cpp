@@ -67,6 +67,7 @@ Game::Game()
 
 		throw; // relanza la excepción
 	}
+	exit = false;
 	pushState(new MainMenuState(this));
 }
 Game::~Game() 
@@ -122,4 +123,8 @@ void Game::handleEvent()
 			exit = true;
 		else GameStateMachine::handleEvent(event);
 	}
+}
+void Game::exitGame() {
+	exit = true; 
+	//SDL_QUIT();
 }

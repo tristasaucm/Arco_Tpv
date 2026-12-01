@@ -11,5 +11,6 @@ public:
 	~Button ();
 	using Callback = std::function<void()>;
 	void connect(Button::Callback);
+	void handleEvent(const SDL_Event& event);
 private:
 };

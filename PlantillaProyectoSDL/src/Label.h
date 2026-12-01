@@ -7,6 +7,8 @@ class Label : public GameObject
 public:
 	Label(Rectangle Pos, Texture* Texture,GameState* gamestate);
 	virtual ~Label();
+	void render() const override; 
+	bool update(float dt) override;
 
 private:
 	Texture* texture;

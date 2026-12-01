@@ -46,6 +46,7 @@ public:
 	void render();
 	bool update(float dt);
 	void handleEvent();
+	void exitGame();
 
 	using GameStateMachine::pushState;
 	using GameStateMachine::popState;
