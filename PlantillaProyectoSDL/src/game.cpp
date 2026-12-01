@@ -68,6 +68,8 @@ Game::Game()
 		throw; // relanza la excepción
 	}
 	pushState(new MainMenuState(this));
+	exit = false;
+	delta = (float)SDL_GetTicks();
 }
 Game::~Game() 
 {
@@ -92,9 +94,9 @@ void Game::run()
 {
 	while (!exit && !GameStateMachine::empty())
 	{
-		handleEvent();
 		// delta = Tiempo de ahora - Tiempo frame anterior
 		delta = (float)SDL_GetTicks() - delta;
+		handleEvent();
 		update(delta);
 		render();
 		// Esperar = Tiempo que debe pasar - Tiempo que ha pasado
