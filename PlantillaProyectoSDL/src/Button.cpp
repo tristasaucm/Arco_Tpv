@@ -1,5 +1,5 @@
 #include "Button.h"
-Button::Button(Rectangle Pos, Texture* Texture,GameState*gamestate) :Label(Pos,Texture,gamestate)
+Button::Button(Rectangle Pos, Texture* Texture,GameState*gamestate) :Label(Rectangle(Point2D<>(Pos.getTopLeftCorner().getX() - (Pos.getWidth() / 2), Pos.getTopLeftCorner().getY() - (Pos.getHeight() / 2)), Pos.getWidth(), Pos.getHeight()),Texture,gamestate)
 {
 	
 }
@@ -12,13 +12,21 @@ void Button::connect(Button::Callback cb)
 }
 void Button::handleEvent(const SDL_Event& event)
 {
+	SDL_FPoint mousePos = { 0, 0 };
+	SDL_GetMouseState(&mousePos.x, &mousePos.y);
+	SDL_FRect ButtonRect = Getpos().to_sdl();
 	//Miramos si ha hecho click
 	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
-		SDL_FPoint clickPos = { event.button.x, event.button.y };
-		SDL_FRect rect = Getpos().to_sdl();
-		if (SDL_PointInRectFloat(&clickPos, &rect)) {
+		
+		if (SDL_PointInRectFloat(&mousePos, &ButtonRect)) {
 			callback();
 		}
-		
+	}
+	if (SDL_PointInRectFloat(&mousePos, &ButtonRect))
+	{
+
+	}
+	else {
+
 	}
 }
