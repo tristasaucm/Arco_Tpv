@@ -2,7 +2,7 @@
 Label::Label(Rectangle Pos, Texture* Texture,GameState* gamestate):GameObject(gameState) {
 	this->position = Pos;
 	this->texture = Texture;
-
+	this->color = SDL_Color(255, 255, 255);
 }
 Label::~Label() {
 
@@ -12,8 +12,13 @@ bool Label::update(float dt) {
 }
 void Label::render() const
 {
-	texture->renderFrame(position.to_sdl(), 0, 0);
+	texture->render(position.to_sdl(), color);
 }
 Rectangle Label::Getpos() {
 	return position;
+}
+void Label::changeColor(int red, int green, int blue) {
+	color.r = red;
+	color.g = green;
+	color.b = blue;
 }

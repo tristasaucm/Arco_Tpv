@@ -14,4 +14,5 @@ public:
 	void handleEvent(const SDL_Event& event);
 private:
 	Callback callback;
+	bool ButtonHighlated = true;
 };

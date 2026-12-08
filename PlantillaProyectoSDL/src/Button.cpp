@@ -12,21 +12,29 @@ void Button::connect(Button::Callback cb)
 }
 void Button::handleEvent(const SDL_Event& event)
 {
-	SDL_FPoint mousePos = { 0, 0 };
+    SDL_FPoint mousePos = { 0, 0 };
 	SDL_GetMouseState(&mousePos.x, &mousePos.y);
 	SDL_FRect ButtonRect = Getpos().to_sdl();
-	//Miramos si ha hecho click
-	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
-		
-		if (SDL_PointInRectFloat(&mousePos, &ButtonRect)) {
-			callback();
-		}
-	}
-	if (SDL_PointInRectFloat(&mousePos, &ButtonRect))
+	// Comprobamos si el raton esta encima del boton
+	bool MouseOverButton = SDL_PointInRectFloat(&mousePos, &ButtonRect);
+	// Cambiamos al color resaltado
+	if (MouseOverButton && !ButtonHighlated)
 	{
-
+		// Verde
+		changeColor(0, 200, 0);
+		ButtonHighlated = true;
 	}
-	else {
-
+	// Cambiamos al color normal
+	else if (!MouseOverButton && ButtonHighlated)
+	{
+		// Blanco
+		changeColor(255, 255, 255);
+		ButtonHighlated = false;
 	}
+	//Miramos si ha hecho click
+	if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT && MouseOverButton)
+	{
+		callback();
+	}
+
 }
