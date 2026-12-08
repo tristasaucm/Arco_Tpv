@@ -1,4 +1,7 @@
+#include <iostream>
+#include <fstream>
 #include "GameState.h"
+#include "game.h"
 
 GameState::~GameState() 
 {
@@ -46,4 +49,68 @@ void GameState::addObject(GameObject* object) {
 GameState* GameState::getGame() {
 	//TODO
 	return this;
+}
+
+void GameState::guardaPartida(string name)
+{
+    try
+    {
+        ofstream file(name);
+
+        file.exceptions(ios::failbit | ios::badbit);
+
+        // Guardamos el nivel
+        // file << nivel << '\n';
+
+        // Guardamos el numero de flechas
+        // file << arco.getArrows() << '\n';
+
+        // Guardamos todos los objetos
+        for (GameObject* obj : gameObjects)
+        {
+            // file << Tipo << Rectangulo << velocidad << '\n';
+        }
+
+        file.close();
+    }
+    catch (const ios_base::failure& e)
+    {
+        cerr << "Error al guardar la partida: " << e.what() << '\n';
+    }
+}
+
+void GameState::cargaPartida(string name)
+{
+    try
+    {
+        ifstream file(name);
+
+        file.exceptions(ios::failbit | ios::badbit);
+
+        // Leemos el nivel
+        // file >> nivel;
+
+        // Cargamos el nivel
+        // CargaNivel(nivel);
+
+        // Leemos el numero de flechas
+        // int nflechas;
+        // file >> nflechas;
+
+        // arco.setArrows(nflechas);
+
+        // Leemos todos los objetos
+        while (!file.end/* cambiar por no se terminan de leer objetos*/)
+        {
+            // file >> tipo >> Rectangulo >> velocidad;
+            // Creamos el objeto
+            // tipo objeto = new tipo(Rectangulo, velocidad, etc.) 
+        }
+
+        file.close();
+    }
+    catch (const ios_base::failure& e)
+    {
+        cerr << "Error al cargar la partida: " << e.what() << '\n';
+    }
 }
