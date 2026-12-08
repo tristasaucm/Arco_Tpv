@@ -107,6 +107,7 @@ void Game::run()
 //Expandir los de Game state 
 void Game::render() {
 	SDL_RenderClear(renderer);
+	SDL_SetRenderDrawColor(renderer, 0, 200, 0, 255);
 	GameStateMachine::render();
 	SDL_RenderPresent(renderer);
 }

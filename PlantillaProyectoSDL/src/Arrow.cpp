@@ -20,18 +20,26 @@ bool Arrow::update(float dt)
 {
     bool ret = MobileObject::update(dt);
     //if (ret) game->reduceNumFlechas();
+    Rectangle punta = getPunta();
+    playState->checkCollision(punta);
     //if (game->checkCollision(getPunta()))
     //{
     //    globosExplotados++;
     //    game->aumentaPuntuacion(GetCombo());
     //}
+    if (posAndDim.getTopLeftCorner().getX() > WINDOW_WIDTH)
+    {
+        getState()->removeSceneObject(itScene);
+        return true;
+    }
+
     return ret;
 }
-//Rectangle Arrow::getPunta()const
-//{
-//    Point2D<> topLeft = Point2D<>(posAndDim.getTopLeftCorner().getX() + (3 * posAndDim.getWidth() / 4), posAndDim.getTopLeftCorner().getY());
-//    return Rectangle(topLeft, posAndDim.getWidth() / 4, posAndDim.getHeight());
-//}
+Rectangle Arrow::getPunta()const
+{
+    Point2D<> topLeft = Point2D<>(posAndDim.getTopLeftCorner().getX() + (3 * posAndDim.getWidth() / 4), posAndDim.getTopLeftCorner().getY());
+    return Rectangle(topLeft, posAndDim.getWidth() / 4, posAndDim.getHeight());
+}
 //int Arrow::GetCombo()const
 //{
 //    return (globosExplotados - 1) * 5;

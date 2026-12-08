@@ -16,8 +16,12 @@ bool SceneObject::update(float delta)
 	return false;
 }
 bool SceneObject::hit(const Rectangle& Rect) {
+
 	return false;
 }
 PlayState* SceneObject::getState() {
 	return playState;
+}
+void SceneObject::setListIterator(std::list<SceneObject*>::iterator it) {
+	itScene = it;
 }

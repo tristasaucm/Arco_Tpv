@@ -5,11 +5,11 @@ class Arrow : public MobileObject
 private:
 	//int globosExplotados = 0;
 public:
-	Arrow(Rectangle, Vector2D<>, Texture*, Game*,PlayState* playState);
+	Arrow(Rectangle, Vector2D<>, Texture*, Game*,PlayState*);
 
 	void render() const override;
 	// Devuelve true si se sale de la pantalla
 	bool update(float dt) override;
-	//Rectangle getPunta() const;
+	Rectangle getPunta() const;
 	//int GetCombo() const;
 };

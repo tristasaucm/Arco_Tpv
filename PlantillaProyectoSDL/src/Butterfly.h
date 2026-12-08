@@ -7,6 +7,8 @@ private:
 	int animation = 0;
 	// Frame a renderizar de la animacion
 	int frameAnimation = 0;
+	//Indica si la mariposa esta muerta
+	bool dead = false;
 public:
 	Butterfly(Rectangle, Vector2D<>, Texture*, Game*,PlayState* playState);
 	bool update(float dt) override;

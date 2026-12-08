@@ -1,5 +1,6 @@
 #include "Butterfly.h"
 #include "game.h"
+#include "PlayState.h"
 #include <random>
 using namespace std;
 
@@ -18,6 +19,11 @@ Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Ga
 }
 bool Butterfly::update(float dt)
 {
+	if (dead)
+	{
+		getState()->removeSceneObject(itScene); 
+		return true; 
+	}
 	posAndDim.move(speed);
 	// Si se sale de la pantalla
 	bool saleDrch = posAndDim.getTopLeftCorner().getX() > WINDOW_WIDTH - posAndDim.getWidth();
@@ -78,9 +84,11 @@ void Butterfly::render() const
 }
 bool Butterfly::hit(const Rectangle& obj) {
 	bool hit = posAndDim.hasIntersection(obj);
-	if (hit) {
+	if (hit && !dead) {
+		dead = true;
 		//game->reducePuntuacion(10);
 		//game->reduceNumButterflys();
+		return true;
 	}
 	return hit;
 }

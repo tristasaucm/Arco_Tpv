@@ -10,12 +10,15 @@ public:
 
 	PlayState(Game* game);
 	~PlayState();
-	void checkCollision(Rectangle&);
+	bool checkCollision(Rectangle&);
+	void addObject(SceneObject* obj);
 	void handleEvent(const SDL_Event& event) override;
+	void removeSceneObject(list<SceneObject*>::iterator);
 private:
 
 protected:
 
 	//Bow* bow;
+	list<SceneObject*>::iterator itScene;
 	list<SceneObject*> sceneObjects;
 };

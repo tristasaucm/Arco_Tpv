@@ -1,5 +1,6 @@
 #include "Balloon.h"
 #include "game.h"
+#include "PlayState.h"
 using namespace std;
 
 Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture, Game* game,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
@@ -40,6 +41,12 @@ bool Balloon::update(float dt)
 		frame++;
 		frameAnterior = (float)SDL_GetTicks();
 	}
+	if (frame > texture->getNumColumns())
+	{
+		//game->reduceNumGlobos();
+		getState()->removeSceneObject(itScene);
+		return true;
+	}
 	return ret;
 }
 bool Balloon::hit(const Rectangle& obj)
@@ -49,12 +56,8 @@ bool Balloon::hit(const Rectangle& obj)
 		animacion = posAndDim.hasIntersection(obj);
 		if (animacion) {
 			//game->aumentaPuntuacion(0);
+			return true;
 		}
-	}
-	else if (frame > texture->getNumColumns())
-	{
-		//game->reduceNumGlobos();
-		return true;
 	}
 	return false;
 }
