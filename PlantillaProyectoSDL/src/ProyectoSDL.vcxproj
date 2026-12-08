@@ -27,6 +27,7 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="gameStateMachine.h" />
+    <ClInclude Include="InfoBar.h" />
     <ClInclude Include="Label.h" />
     <ClInclude Include="MainMenuState.h" />
     <ClInclude Include="MobileObject.h" />
@@ -43,11 +44,13 @@
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Butterfly.cpp" />
     <ClCompile Include="Button.cpp" />
+    <ClCompile Include="EndState.cpp" />
     <ClCompile Include="fileDialog.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="gameStateMachine.cpp" />
+    <ClCompile Include="InfoBar.cpp" />
     <ClCompile Include="Label.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MainMenuState.cpp" />

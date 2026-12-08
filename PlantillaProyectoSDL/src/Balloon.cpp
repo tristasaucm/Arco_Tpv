@@ -34,7 +34,7 @@ void Balloon::render() const
 bool Balloon::update(float dt)
 {
 	bool ret = MobileObject::update(dt);
-	//if (ret) game->reduceNumGlobos();
+	if (ret) getState()->reduceNumGlobos();
 	if (animacion && (SDL_GetTicks() - frameAnterior) > 100)
 	{
 		if (speed.getY() < 0) speed = speed * -1;
@@ -47,6 +47,7 @@ bool Balloon::update(float dt)
 		getState()->removeSceneObject(itScene);
 		return true;
 	}
+
 	return ret;
 }
 bool Balloon::hit(const Rectangle& obj)

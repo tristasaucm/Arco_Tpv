@@ -22,6 +22,7 @@ bool Butterfly::update(float dt)
 	if (dead)
 	{
 		getState()->removeSceneObject(itScene); 
+		getState()->reduceNumButterflys();
 		return true; 
 	}
 	posAndDim.move(speed);

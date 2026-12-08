@@ -1,11 +1,12 @@
 #pragma once
 #include "GameState.h"
+class Game;
 class EndState : public GameState
 {
 public:
-	//EndState();
-	//~EndState();
+	EndState(Game*,bool);
+	~EndState();
 
 private:
-
+	bool lose;
 };

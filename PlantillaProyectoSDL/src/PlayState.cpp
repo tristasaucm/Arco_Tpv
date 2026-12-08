@@ -4,8 +4,10 @@
 #include "Button.h"
 #include "game.h"
 #include "PauseState.h"
+#include "EndState.h"
 #include "Balloon.h"
 #include "Butterfly.h"
+#include "InfoBar.h"
 #include <random>
 // --- Generacion aleatorios
 random_device rd;
@@ -20,23 +22,23 @@ static constexpr int WINDOW_WIDTH = 800;
 static constexpr int WINDOW_HEIGHT = 600;
 PlayState::PlayState(Game* game) {
 	this->game = game;
+	this->butterflies = 4;
+	ButterflyCreation();
+	BalloonGeneration();
 	//Creamos el arco
-	Bow* bow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), game, this);
-	addObject(bow);
-	addEventListener(bow);
-	int col = colorRd(gen);
-	float pos = (float)PosRd(gen);
-
-	Rectangle posDim = Rectangle(Point2D<>(pos, 700.0f), 65.0f, 70.0f);
-	Vector2D<> speed = Point2D<>(0.0f, 1.0f + velRd(gen));
-	Balloon* bal = new Balloon(posDim, speed, col, game->getTextures(game->BALLOON), game,this);
-	addObject(bal);
-	posDim = Rectangle(Point2D<>(760.0f, 300.0f), 50, 50);
-	speed = Point2D<>(2.0f, -3.0f);
-	Butterfly* butterfly = new Butterfly(posDim, speed,game->getTextures(game->BUTTERFLY),game, this);
-	addObject(butterfly);
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), game, this);
+	bow = thebow;
+	addObject(thebow);
+	addEventListener(thebow);
+	InfoBar* infoBar = new InfoBar(this, game, thebow);
+	addObject(infoBar);
 }
 PlayState::~PlayState() {
+}
+bool PlayState::update(float dt) {
+	bool  destroy =GameState::update(dt);
+	BalloonGeneration();
+	return destroy;
 }
 bool PlayState::checkCollision(Rectangle& rect) {
 	bool collide = false;
@@ -64,4 +66,68 @@ void PlayState::addObject(SceneObject* obj)
 	GameState::addObject(obj); 
 	sceneObjects.push_back(obj); 
 	obj->setListIterator(std::prev(sceneObjects.end()));
+}
+void PlayState::ButterflyCreation() {
+	for (int i = 0; i < butterflies; i++) {
+		Rectangle posDim = Rectangle(Point2D<>(760.0f, 300.0f), 50, 50);
+		Vector2D<> speed = Point2D<>(2.0f, -3.0f);
+		Butterfly* butterfly = new Butterfly(posDim, speed, game->getTextures(game->BUTTERFLY),game, this);
+		addObject(butterfly);
+	}
+}
+void PlayState::BalloonGeneration()
+{
+	// Genera globos seguidos con delay cuando haya menos de 10
+	if (numGlobosGenerados < 10 && SDL_GetTicks() - creacionGlobo > baldelay)
+	{
+		int col = colorRd(gen);
+		float pos = (float)PosRd(gen);
+
+		Rectangle posDim = Rectangle(Point2D<>(pos, 700.0f), 65.0f, 70.0f);
+		Vector2D<> speed = Point2D<>(0.0f, balSpeed + velRd(gen));
+		Balloon* bal = new Balloon(posDim, speed, col, game->getTextures(game->BALLOON), game, this);
+
+		addObject(bal);
+		creacionGlobo = (int)SDL_GetTicks();
+		//guardamos el tiempo de creaccion del ultimo globo
+		numGlobosGenerados++;
+	}
+}
+void PlayState::reduceNumGlobos()
+{
+	numGlobosGenerados--;
+}
+int PlayState::getPoints() const
+{
+	return points;
+}
+void PlayState::Finpartida(bool perder) const
+{
+	game->pushState(new EndState(game,perder));
+}
+int PlayState::getLevel() const
+{
+	return level;
+}
+bool PlayState::nivelCompletado() const
+{
+	return pasaNivel;
+}
+void PlayState::reduceNumFlechas()
+{
+	numFlechasActivas--;
+	if (bow->getNumArrows() <= 0 && numFlechasActivas <= 0) {
+		Finpartida(true);
+	}
+}
+void PlayState::AumentaNumFlechas()
+{
+	numFlechasActivas++;
+	
+}
+void PlayState::reduceNumButterflys() {
+	butterflies--;
+	if (butterflies <= 0) {
+		Finpartida(true);
+	}
 }

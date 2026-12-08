@@ -97,6 +97,7 @@ void Bow::handleEvent(const SDL_Event& event) {
             float hSpeedM = getArrowSpeedM();   // Multiplicador de velocidad
             Arrow* newArrow = new Arrow(Rectangle(Point2D<>(0.0f, posArrowY), 70, 21), Vector2D<float>(2 * hSpeedM, 0.0f),game->getTextures(game->ARROW), game, state);
             //Meter flecha en la lista de objetos
+            playState->AumentaNumFlechas();
             playState->addObject(newArrow);
         }
     }
@@ -124,4 +125,7 @@ float Bow::getArrowSpeedM() const
         ASpeedM = 3.0f;
     }
     return ASpeedM;
+}
+int Bow::getNumArrows() {
+    return numArrows;
 }

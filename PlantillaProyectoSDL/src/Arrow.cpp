@@ -29,7 +29,8 @@ bool Arrow::update(float dt)
     //}
     if (posAndDim.getTopLeftCorner().getX() > WINDOW_WIDTH)
     {
-        getState()->removeSceneObject(itScene);
+        //getState()->removeSceneObject(itScene);
+        getState()->reduceNumFlechas();
         return true;
     }
 

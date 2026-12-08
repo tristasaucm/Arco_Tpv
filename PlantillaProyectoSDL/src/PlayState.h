@@ -1,6 +1,7 @@
 #pragma once
 #include "GameState.h"
 #include "rectangle.h"
+class Bow;
 class SceneObject;
 //class Bow;
 
@@ -11,11 +12,45 @@ public:
 	PlayState(Game* game);
 	~PlayState();
 	bool checkCollision(Rectangle&);
+	using GameState::addObject;
 	void addObject(SceneObject* obj);
+	bool update(float dt) override;
 	void handleEvent(const SDL_Event& event) override;
 	void removeSceneObject(list<SceneObject*>::iterator);
+	void reduceNumGlobos();
+	int getPoints() const;
+	void Finpartida (bool) const;
+	// Devuelve el nivel actual
+	int getLevel() const;
+	// Devuelve si has pasado de nivel
+	bool nivelCompletado() const;
+	void reduceNumFlechas();
+	void AumentaNumFlechas();
+	// Reduce la cantidad de mariposas para luego poder ser comprobada en la condicion de derrota
+	void reduceNumButterflys();
 private:
-
+	//LLeva el numero de mariposas
+	int butterflies = 0;
+	// Momento en el que se ha creado el globo anterior
+	int creacionGlobo = 0;
+	// Tiempo en ms entre la generación de un globo y el otro
+	int baldelay = 0;
+	// Velocidad base de los globos
+	float balSpeed = 0;
+	//Numero de globos que se han generado
+	int numGlobosGenerados = 0;
+	// Puntuación del nivel (Se reinicia al cambiar de nivel)
+	int points = 0;
+	// Nivel actual
+	int level = 0;
+	// Indica si has pasado de nivel
+	bool pasaNivel = false;
+	//
+	int numFlechasActivas = 0;
+	Bow* bow;
+	GameObject* Hud;
+	void BalloonGeneration();
+	void ButterflyCreation();
 protected:
 
 	//Bow* bow;
