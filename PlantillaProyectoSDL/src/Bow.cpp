@@ -83,7 +83,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 
         else if (event.key.key == SDLK_DOWN && posDim.getTopLeftCorner().getY() < 500.0f) moveDir = Vector2D<>(0, 3);
 
-        else if (event.key.key == SDLK_LEFT || event.button.button == SDL_BUTTON_LEFT && !charged && numArrows > 0)
+        else if ((event.key.key == SDLK_LEFT || event.button.button == SDL_BUTTON_LEFT) && !charged && numArrows > 0)
         {
             cargaArco = (float)SDL_GetTicks();
             charged = true;

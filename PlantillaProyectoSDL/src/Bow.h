@@ -11,6 +11,8 @@ public:
 	void handleEvent(const SDL_Event& event);
 	int getNumArrows();
 	void AumentaNumArrows(int cant);
+	// Cambia el numero de flechas
+	void setNumArrows(int);
 private:
 	PlayState* state;
 	Rectangle posDim;
@@ -24,8 +26,6 @@ private:
 	float mouseY = 0;
 	// Devuelve la posicion del centro del arco en el eje y
 	float getYPos() const;
-	// Cambia el numero de flechas
-	void setNumArrows(int);
 	// Devuelve si el arco esta cargado o no
 	bool isCharged() const;
 	// Devuelve el multiplicador de velocidad de la flecha

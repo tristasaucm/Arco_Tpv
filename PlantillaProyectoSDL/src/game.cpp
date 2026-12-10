@@ -8,7 +8,6 @@ constexpr uint WIN_HEIGHT = 600;
 // Constantes
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 constexpr const char* IMAGE_ROOT = "../assets/images/";
-constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
@@ -86,6 +85,9 @@ Game* Game::getGame() {
 SDL_Window* Game::getWindow() {
 	return window;
 }
+SDL_Renderer* Game::getRenderer() {
+	return renderer;
+}
 Texture* Game::getTextures(TextureName text) const 
 {
 	return textures[text];
@@ -107,7 +109,6 @@ void Game::run()
 //Expandir los de Game state 
 void Game::render() {
 	SDL_RenderClear(renderer);
-	SDL_SetRenderDrawColor(renderer, 0, 200, 0, 255);
 	GameStateMachine::render();
 	SDL_RenderPresent(renderer);
 }

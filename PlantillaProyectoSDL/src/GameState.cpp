@@ -75,7 +75,7 @@ void GameState::guardaPartida(string name)
     }
     catch (const ios_base::failure& e)
     {
-        cerr << "Error al guardar la partida: " << e.what() << '\n';
+        cerr << "Error al guardar la partida" << '\n';
     }
 }
 
@@ -111,6 +111,6 @@ void GameState::cargaPartida(string name)
     }
     catch (const ios_base::failure& e)
     {
-        cerr << "Error al cargar la partida: " << e.what() << '\n';
+        cerr << "Error al cargar la partida" << '\n';
     }
 }

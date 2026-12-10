@@ -21,14 +21,14 @@ void Button::handleEvent(const SDL_Event& event)
 	if (MouseOverButton && !ButtonHighlated)
 	{
 		// Verde
-		changeColor(0, 200, 0);
+		changeColor(255, 255, 255);
 		ButtonHighlated = true;
 	}
 	// Cambiamos al color normal
 	else if (!MouseOverButton && ButtonHighlated)
 	{
 		// Blanco
-		changeColor(255, 255, 255);
+		changeColor(0, 0, 0);
 		ButtonHighlated = false;
 	}
 	//Miramos si ha hecho click

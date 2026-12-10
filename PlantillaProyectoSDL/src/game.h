@@ -41,6 +41,7 @@ public:
 	~Game();
 	Game* getGame();
 	SDL_Window* getWindow();
+	SDL_Renderer* getRenderer();
 	Texture* getTextures(TextureName) const;
 	void run();
 	void render();

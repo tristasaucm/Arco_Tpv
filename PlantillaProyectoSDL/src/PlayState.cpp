@@ -9,6 +9,11 @@
 #include "Butterfly.h"
 #include "InfoBar.h"
 #include <random>
+#include <iostream>
+#include <fstream>
+
+
+constexpr const char* LEVEL_ROOT = "../assets/levels/";
 // --- Generacion aleatorios
 random_device rd;
 mt19937 gen(rd());
@@ -30,10 +35,58 @@ PlayState::PlayState(Game* game) {
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
+	// Empezamos en el nivel 1
+	this->level = 1;
+	// Cargamos el nivel 0
+	cargaNivel(level);
+
 	InfoBar* infoBar = new InfoBar(this, game, thebow);
 	addObject(infoBar);
 }
 PlayState::~PlayState() {
+}
+void PlayState::cargaNivel(int level)
+{
+	// Abre el archivo
+	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt");
+	if (!archivo.is_open()) {
+		throw ios_base::failure("No se pudo abrir el archivo");
+	}
+	string clave;
+	int Numarrows = 0;
+	// Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
+	while (archivo >> clave) {
+		if (clave == "bgcolor") {
+			archivo >> bg_r >> bg_g >> bg_b;
+		}
+		else if (clave == "arrows") {
+			archivo >> Numarrows;
+		}
+		else if (clave == "baldelay") {
+			archivo >> baldelay;
+		}
+		else if (clave == "balpoints") {
+			archivo >> balPoints;
+		}
+		else if (clave == "balspeed") {
+			archivo >> balSpeed;
+		}
+		else if (clave == "butterflies") {
+			archivo >> butterflies;
+		}
+		else if (clave == "goal") {
+			archivo >> goal;
+		}
+	}
+	archivo.close();// cerramos el archivo
+
+	// TODO: Cambiamos el numero de flechas
+	bow->setNumArrows(Numarrows);
+}
+//Expandir los de Game state 
+void PlayState::render() const{
+	SDL_SetRenderDrawColor(game->getRenderer(), bg_r, bg_g, bg_b, 255);
+	GameState::render();
 }
 bool PlayState::update(float dt) {
 	bool  destroy =GameState::update(dt);
@@ -101,6 +154,9 @@ int PlayState::getPoints() const
 {
 	return points;
 }
+int PlayState::getBalPoints() const {
+	return balPoints;
+}
 void PlayState::Finpartida(bool perder) const
 {
 	game->pushState(new EndState(game,perder));
@@ -139,6 +195,7 @@ void PlayState::reduceNumButterflys() {
 void PlayState::aumentaPuntuacion(int puntos)
 {
 	points += puntos;
+	if (points >= goal && goal != 0) pasaNivel = true;
 }
 void PlayState::reducePuntuacion(int cant) {
 	points -= cant;

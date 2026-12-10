@@ -46,6 +46,8 @@ bool Balloon::update(float dt)
 	}
 	if (frame > texture->getNumColumns())
 	{
+		Reward* reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + 20), 20, 21), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
+		getState()->addObject(reward);
 		getState()->reduceNumGlobos();
 		getState()->removeSceneObject(itScene);
 		return true;
@@ -59,9 +61,7 @@ bool Balloon::hit(const Rectangle& obj)
 	{
 		animacion = posAndDim.hasIntersection(obj);
 		if (animacion) {
-			getState()->aumentaPuntuacion(10);
-			Reward* reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY()+20), 20, 21), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
-			getState()->addObject(reward);
+			getState()->aumentaPuntuacion(getState()->getBalPoints());
 			return true;
 		}
 	}
