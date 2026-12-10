@@ -120,14 +120,27 @@ void PlayState::reduceNumFlechas()
 		Finpartida(true);
 	}
 }
+void PlayState::rewardExtraArrows(int cant) {
+	bow->AumentaNumArrows(cant);
+}
+void PlayState::rewardNextLevel() {
+	level = level + 1;
+}
 void PlayState::AumentaNumFlechas()
 {
 	numFlechasActivas++;
-	
 }
 void PlayState::reduceNumButterflys() {
 	butterflies--;
 	if (butterflies <= 0) {
 		Finpartida(true);
 	}
+}
+void PlayState::aumentaPuntuacion(int puntos)
+{
+	points += puntos;
+}
+void PlayState::reducePuntuacion(int cant) {
+	points -= cant;
+	if (points < 0) points = 0;
 }

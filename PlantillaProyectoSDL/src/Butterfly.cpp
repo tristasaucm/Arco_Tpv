@@ -87,7 +87,7 @@ bool Butterfly::hit(const Rectangle& obj) {
 	bool hit = posAndDim.hasIntersection(obj);
 	if (hit && !dead) {
 		dead = true;
-		//game->reducePuntuacion(10);
+		getState()->reducePuntuacion(10);
 		//game->reduceNumButterflys();
 		return true;
 	}

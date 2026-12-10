@@ -10,6 +10,7 @@ public:
 	bool update(float dt) override;
 	void handleEvent(const SDL_Event& event);
 	int getNumArrows();
+	void AumentaNumArrows(int cant);
 private:
 	PlayState* state;
 	Rectangle posDim;
@@ -29,5 +30,4 @@ private:
 	bool isCharged() const;
 	// Devuelve el multiplicador de velocidad de la flecha
 	float getArrowSpeedM() const;
-	
 };

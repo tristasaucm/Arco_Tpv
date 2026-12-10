@@ -28,6 +28,10 @@ public:
 	void AumentaNumFlechas();
 	// Reduce la cantidad de mariposas para luego poder ser comprobada en la condicion de derrota
 	void reduceNumButterflys();
+	void aumentaPuntuacion(int);
+	void reducePuntuacion(int);
+	void rewardExtraArrows(int);
+	void rewardNextLevel();
 private:
 	//LLeva el numero de mariposas
 	int butterflies = 0;

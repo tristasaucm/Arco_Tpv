@@ -129,3 +129,6 @@ float Bow::getArrowSpeedM() const
 int Bow::getNumArrows() {
     return numArrows;
 }
+void Bow::AumentaNumArrows(int cant) {
+    numArrows += cant;
+}

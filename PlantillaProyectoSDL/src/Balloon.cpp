@@ -1,6 +1,9 @@
 #include "Balloon.h"
 #include "game.h"
 #include "PlayState.h"
+#include "Reward.h"
+#include "rectangle.h"
+#include "vector2D.h"
 using namespace std;
 
 Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture, Game* game,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
@@ -43,7 +46,7 @@ bool Balloon::update(float dt)
 	}
 	if (frame > texture->getNumColumns())
 	{
-		//game->reduceNumGlobos();
+		getState()->reduceNumGlobos();
 		getState()->removeSceneObject(itScene);
 		return true;
 	}
@@ -56,7 +59,9 @@ bool Balloon::hit(const Rectangle& obj)
 	{
 		animacion = posAndDim.hasIntersection(obj);
 		if (animacion) {
-			//game->aumentaPuntuacion(0);
+			getState()->aumentaPuntuacion(10);
+			Reward* reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY()+20), 20, 21), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
+			getState()->addObject(reward);
 			return true;
 		}
 	}

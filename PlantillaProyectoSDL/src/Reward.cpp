@@ -1,0 +1,31 @@
+#include "Reward.h"
+#include "game.h"
+#include "PlayState.h"
+using namespace std;
+Reward::Reward(Rectangle posAndDim, Vector2D<> speed,Texture* texture,Type tipo, Game* game, PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
+{
+	this->tipo = tipo;
+	this->destroy = false;
+}
+void Reward::render() const {
+	texture->renderFrame(posAndDim.to_sdl(),0,0);
+}
+bool Reward::update(float dt) {
+	if (destroy) {
+		getState()->removeSceneObject(itScene);
+		return true;
+	}
+	bool ret = MobileObject::update(dt);
+	return ret;
+}
+bool Reward::hit(const Rectangle& obj) {
+	bool intersect = posAndDim.hasIntersection(obj);
+	if (intersect) {
+		switch (tipo) {
+		case EXTRA_ARROWS:getState()->rewardExtraArrows(3); break;
+		case LEVEL_UP:getState()->rewardNextLevel(); break;
+		}
+		destroy = true;
+	}
+	return intersect;
+}
