@@ -13,6 +13,7 @@ public:
 	// Devuelve true si se sale de la pantalla
 	bool update(float dt) override;
 	bool hit(const Rectangle&) override;
+	void save(ostream& os) const;
 
 private:
 	Type tipo;

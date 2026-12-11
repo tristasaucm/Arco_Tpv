@@ -223,7 +223,7 @@ void PlayState::cargaPartida(string name)
 		Rectangle Arco(posArco, 64.f, 64.f);
 		Vector2D<> velArco(0.f, 0.f);
 
-		bow = new Bow(Arco, 10, game->getTextures(game->BOW), game, this);
+		bow = new Bow(Arco, 10, game->getTextures(Game::TextureName::BOW), game, this);
 
 		addObject(bow);
 
@@ -275,7 +275,7 @@ void PlayState::cargaPartida(string name)
 				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
 				switch (type) {
 					case 0: 
-						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, game, this));
+						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, game, this));
 						break;
 					case 1:
 						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, game, this));
@@ -301,7 +301,7 @@ void PlayState::saveGame(const std::string& n) {
 	std::ofstream archivo(path);
 
 	for (SceneObject* obj: sceneObjects) {
-		archivo << obj;
+		obj->save(archivo);
 	}
 	archivo << "Puntuacion " << points << endl;
 	archivo << "Meta " << goal << endl;

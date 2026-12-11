@@ -15,6 +15,7 @@ public:
 	void setNumArrows(int);
 	void setCharged(bool);
 	void setPos(Point2D<> punto);
+	void save(ostream& os) const;
 private:
 	PlayState* state;
 	Rectangle posDim;

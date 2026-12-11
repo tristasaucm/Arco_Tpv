@@ -48,7 +48,7 @@ private:
 	// Velocidad base de los globos
 	float balSpeed = 0;
 	// Puntos que da cada globo
-	float balPoints = 0;
+	int balPoints = 0;
 	//Numero de globos que se han generado
 	int numGlobosGenerados = 0;
 	// Puntuación del nivel (Se reinicia al cambiar de nivel)

@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "texture.h"
 #include <list>
+#include <fstream>
 using namespace std;
 class PlayState;
 class SceneObject : public GameObject
@@ -18,6 +19,6 @@ public:
 	~SceneObject();
 	void setListIterator(list<SceneObject*>::iterator it);
 	virtual bool hit(const Rectangle&);
-	
+	virtual void save(ostream& os) const = 0;
 };
 

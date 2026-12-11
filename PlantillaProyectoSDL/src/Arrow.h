@@ -11,5 +11,6 @@ public:
 	// Devuelve true si se sale de la pantalla
 	bool update(float dt) override;
 	Rectangle getPunta() const;
+	void save(ostream& os) const;
 	//int GetCombo() const;
 };

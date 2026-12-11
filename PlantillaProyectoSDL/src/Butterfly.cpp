@@ -93,3 +93,8 @@ bool Butterfly::hit(const Rectangle& obj) {
 	}
 	return hit;
 }
+
+void Butterfly::save(ostream& archivo) const 
+{
+	archivo << "Butterfly " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getX() << speed.getY() << endl;
+}

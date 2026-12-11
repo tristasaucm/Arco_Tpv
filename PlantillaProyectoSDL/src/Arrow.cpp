@@ -41,6 +41,10 @@ Rectangle Arrow::getPunta()const
     Point2D<> topLeft = Point2D<>(posAndDim.getTopLeftCorner().getX() + (3 * posAndDim.getWidth() / 4), posAndDim.getTopLeftCorner().getY());
     return Rectangle(topLeft, posAndDim.getWidth() / 4, posAndDim.getHeight());
 }
+void Arrow::save(ostream& archivo) const
+{
+    archivo << "Arrow " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getX() << endl;
+}
 //int Arrow::GetCombo()const
 //{
 //    return (globosExplotados - 1) * 5;

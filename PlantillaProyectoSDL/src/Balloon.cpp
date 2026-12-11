@@ -67,3 +67,8 @@ bool Balloon::hit(const Rectangle& obj)
 	}
 	return false;
 }
+
+void Balloon::save(ostream& archivo) const 
+{
+	archivo << "Balloon " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getY() << color << endl;
+}

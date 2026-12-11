@@ -103,6 +103,10 @@ void Bow::handleEvent(const SDL_Event& event) {
     }
     else if (event.type == SDL_EVENT_KEY_UP && (event.key.key == SDLK_UP || event.key.key == SDLK_DOWN)) moveDir = Vector2D<>(0, 0);
 }
+void Bow::save(ostream& archivo) const 
+{
+    archivo << "Bow " << posDim.getTopLeftCorner().getX() << posDim.getTopLeftCorner().getY() << numArrows << charged << endl;
+}
 float Bow::getYPos() const
 {
     return posDim.getTopLeftCorner().getY() + posDim.getHeight() / 2;

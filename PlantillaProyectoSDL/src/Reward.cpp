@@ -29,3 +29,13 @@ bool Reward::hit(const Rectangle& obj) {
 	}
 	return intersect;
 }
+
+void Reward::save(ostream& archivo) const {
+	archivo << "Arrow " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getX() << speed.getY();
+	if (tipo == Reward::EXTRA_ARROWS) {
+		archivo << 0 << endl;
+	}
+	else {
+		archivo << 1 << endl;
+	}
+}
