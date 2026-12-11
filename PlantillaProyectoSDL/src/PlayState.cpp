@@ -8,6 +8,8 @@
 #include "Balloon.h"
 #include "Butterfly.h"
 #include "InfoBar.h"
+#include "Arrow.h"
+#include "Reward.h"
 #include <random>
 #include <iostream>
 #include <fstream>
@@ -208,4 +210,109 @@ void PlayState::aumentaPuntuacion(int puntos)
 void PlayState::reducePuntuacion(int cant) {
 	points -= cant;
 	if (points < 0) points = 0;
+}
+
+void PlayState::cargaPartida(string name)
+{
+	ifstream archivo(name);
+
+	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + name);
+
+	string etiqueta;
+
+	int linea = 0;
+	try {
+
+		// clearLevel(); // Limpia y elimina todos los objetos cargados
+
+		// Antes de nada, crear el arco y la barra de información
+		//Crea el arco
+		Point2D<> posArco(100.f, 300.f);
+		Rectangle Arco(posArco, 64.f, 64.f);
+		Vector2D<> velArco(0.f, 0.f);
+
+		bow = new Bow(Arco, 10, game->getTextures(game->BOW), game, this);
+
+		addObject(bow);
+
+		//Crea la infobar
+		Hud = new InfoBar(this, game, bow);
+
+		addObject(Hud);
+
+
+		while (archivo >> etiqueta) {
+			linea++;
+			if (etiqueta == "Bow") {
+				float x, y;
+				int flechas;
+				bool armed;
+				archivo >> x >> y >> flechas >> armed;
+				if (bow != nullptr) {
+					bow->setPos(Point2D<>{x, y});
+					bow->setNumArrows(flechas);
+					bow->setCharged(armed);
+				}
+			}
+			else if (etiqueta == "Arrow") {
+				float x, y, velX;
+				archivo >> x >> y >> velX;
+				Vector2D<> vel(velX, 0.f);
+				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
+				addObject(new Arrow(pos, vel, game->getTextures(Game::TextureName::ARROW), game, this));
+			}
+			else if (etiqueta == "Balloon") {
+				float x, y, velY;
+				int color;
+				archivo >> x >> y >> velY >> color;
+				Vector2D<> vel(0.f, velY);
+				Rectangle pos(Point2D<>{x, y}, 65, 70);
+				addObject(new Balloon(pos, vel, color, game->getTextures(Game::TextureName::BALLOON), game, this));
+			}
+			else if (etiqueta == "Butterfly") {
+				float x, y, velX, velY;
+				archivo >> x >> y >> velX >> velY;
+				Vector2D<> vel(velX, velY);
+				Rectangle pos(Point2D<>{x, y}, 50, 50);
+				addObject(new Butterfly(pos, vel, game->getTextures(Game::TextureName::BUTTERFLY), game, this));
+			}
+			else if (etiqueta == "Reward") {
+				float x, y, speedX, speedY;
+				int type;
+				archivo >> x >> y >> speedX >> speedY >> type;
+				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
+				switch (type) {
+					case 0: 
+						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, game, this));
+						break;
+					case 1:
+						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, game, this));
+						break;
+				}
+			}
+			else if (etiqueta == "Puntuacion") archivo >> points;
+			else if (etiqueta == "Meta") archivo >> goal;
+			else if (etiqueta == "BGColor") archivo >> bg_r >> bg_g >> bg_b;
+		}
+	}
+	catch (...) {
+		// throw new FileFormatError(n, linea);
+	}
+}
+void PlayState::saveGame(const std::string& n) {
+
+	std::string path = n;
+	if (path.size() < 4 || path.substr(path.size() - 4) != ".txt") {
+		path += ".txt";
+	}
+
+	std::ofstream archivo(path);
+
+	for (SceneObject* obj: sceneObjects) {
+		archivo << obj;
+	}
+	archivo << "Puntuacion " << points << endl;
+	archivo << "Meta " << goal << endl;
+
+	archivo << "BGColor " <<bg_r << " " << bg_g << " " << bg_b << endl;
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include "GameState.h"
 #include "rectangle.h"
+#include <string>
 #include  <random>
 class Bow;
 class SceneObject;
@@ -37,6 +38,8 @@ public:
 	void reducePuntuacion(int);
 	void rewardExtraArrows(int);
 	void rewardNextLevel();
+	void cargaPartida(std::string);
+	void saveGame(const std::string& n);
 private:
 	//LLeva el numero de mariposas
 	int butterflies = 0;

@@ -13,6 +13,8 @@ public:
 	void AumentaNumArrows(int cant);
 	// Cambia el numero de flechas
 	void setNumArrows(int);
+	void setCharged(bool);
+	void setPos(Point2D<> punto);
 private:
 	PlayState* state;
 	Rectangle posDim;

@@ -78,39 +78,3 @@ void GameState::guardaPartida(string name)
         cerr << "Error al guardar la partida" << '\n';
     }
 }
-
-void GameState::cargaPartida(string name)
-{
-    try
-    {
-        ifstream file(name);
-
-        file.exceptions(ios::failbit | ios::badbit);
-
-        // Leemos el nivel
-        // file >> nivel;
-
-        // Cargamos el nivel
-        // CargaNivel(nivel);
-
-        // Leemos el numero de flechas
-        // int nflechas;
-        // file >> nflechas;
-
-        // arco.setArrows(nflechas);
-
-        // Leemos todos los objetos
-        while (!file.end/* cambiar por no se terminan de leer objetos*/)
-        {
-            // file >> tipo >> Rectangulo >> velocidad;
-            // Creamos el objeto
-            // tipo objeto = new tipo(Rectangulo, velocidad, etc.) 
-        }
-
-        file.close();
-    }
-    catch (const ios_base::failure& e)
-    {
-        cerr << "Error al cargar la partida" << '\n';
-    }
-}

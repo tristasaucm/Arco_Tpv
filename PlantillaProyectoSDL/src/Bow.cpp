@@ -111,7 +111,12 @@ void Bow::setNumArrows(int numArrows)
 {
     this->numArrows = numArrows;
 }
-
+void Bow::setCharged(bool carga) {
+    this->charged = carga;
+}
+void Bow::setPos(Point2D<> punto) {
+    this->posDim.move(punto);
+}
 bool Bow::isCharged() const
 {
     return charged;
