@@ -10,6 +10,7 @@
 #include "InfoBar.h"
 #include "Arrow.h"
 #include "Reward.h"
+#include "GameError.h"
 #include <random>
 #include <iostream>
 #include <fstream>
@@ -216,7 +217,7 @@ void PlayState::cargaPartida(string name)
 {
 	ifstream archivo(name);
 
-	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + name);
+	if (!archivo.is_open()) throw FileNotFoundError(name);
 
 	string etiqueta;
 
@@ -296,7 +297,8 @@ void PlayState::cargaPartida(string name)
 		}
 	}
 	catch (...) {
-		// throw new FileFormatError(n, linea);
+
+		throw new FileFortmarError(name, linea, "");
 	}
 }
 void PlayState::saveGame(const std::string& n) {

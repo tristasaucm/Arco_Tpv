@@ -8,7 +8,7 @@ EndState::EndState(Game* game, bool lose) {
 	//Escribimos el nivel
 	Label* Puntuacion = new Label(Rectangle(Point2D<>(350.0f, 150.0f), 240, 60), game->getTextures(game->TEXTOPUNTUACION), this);
 	addObject(Puntuacion);
-	Label* Nivel = new Label(Rectangle(Point2D<>(350.0f, 200.0f), 240, 60), game->getTextures(game->TEXTOPUNTUACION), this);
+	Label* Nivel = new Label(Rectangle(Point2D<>(350.0f, 200.0f), 240, 60), game->getTextures(game->TEXTONIVEL), this);
 	addObject(Nivel);
 	Button* exitBtn = new Button(Rectangle(Point2D<>(400.0f, 350.0f), 100, 60), game->getTextures(game->TEXTOSALIR), this);
 	exitBtn->connect([game]() {
