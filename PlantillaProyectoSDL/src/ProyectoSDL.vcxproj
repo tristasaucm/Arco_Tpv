@@ -24,6 +24,7 @@
     <ClInclude Include="EventHandeler.h" />
     <ClInclude Include="fileDialog.h" />
     <ClInclude Include="game.h" />
+    <ClInclude Include="GameError.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="gameStateMachine.h" />

@@ -8,7 +8,13 @@ Reward::Reward(Rectangle posAndDim, Vector2D<> speed,Texture* texture,Type tipo,
 	this->destroy = false;
 }
 void Reward::render() const {
-	texture->renderFrame(posAndDim.to_sdl(),0,0);
+	if (tipo == LEVEL_UP) {
+		texture->renderFrame(posAndDim.to_sdl(), 0, 0);
+	}
+	else {
+		texture->renderFrame(posAndDim.to_sdl(), 1, 0);
+	}
+	
 }
 bool Reward::update(float dt) {
 	if (destroy) {

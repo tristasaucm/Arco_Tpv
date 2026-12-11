@@ -10,6 +10,7 @@
 #include "InfoBar.h"
 #include "Arrow.h"
 #include "Reward.h"
+#include "GameError.h"
 #include <random>
 #include <iostream>
 #include <fstream>
@@ -43,6 +44,7 @@ PlayState::PlayState(Game* game) {
 	cargaNivel(level);
 
 	InfoBar* infoBar = new InfoBar(this, game, thebow);
+	//llama a la clase padre o hija
 	addObject(infoBar);
 }
 PlayState::~PlayState() {
@@ -148,6 +150,13 @@ void PlayState::BalloonGeneration()
 		numGlobosGenerados++;
 	}
 }
+int PlayState::random_rng(int menor, int mayor) {
+	//Randzomiza el globo
+	gen.seed(rd());
+	std::uniform_int_distribution<int> dist(menor, mayor);
+	random = dist(gen);
+	return random;
+}
 void PlayState::reduceNumGlobos()
 {
 	numGlobosGenerados--;
@@ -182,7 +191,7 @@ void PlayState::rewardExtraArrows(int cant) {
 	bow->AumentaNumArrows(cant);
 }
 void PlayState::rewardNextLevel() {
-	level = level + 1;
+	level ++;
 }
 void PlayState::AumentaNumFlechas()
 {
@@ -208,7 +217,7 @@ void PlayState::cargaPartida(string name)
 {
 	ifstream archivo(name);
 
-	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + name);
+	if (!archivo.is_open()) throw FileNotFoundError(name);
 
 	string etiqueta;
 
@@ -288,7 +297,8 @@ void PlayState::cargaPartida(string name)
 		}
 	}
 	catch (...) {
-		// throw new FileFormatError(n, linea);
+
+		throw new FileFortmarError(name, linea, "");
 	}
 }
 void PlayState::saveGame(const std::string& n) {

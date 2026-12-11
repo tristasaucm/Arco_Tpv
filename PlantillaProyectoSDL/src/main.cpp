@@ -7,7 +7,7 @@
 
 #include "game.h"
 #include <string>
-//#include "GameError.h"
+#include "GameError.h"
 #include <exception>
 using namespace std;
 namespace {
@@ -24,12 +24,11 @@ int main(int argc, char* argv[])
 	try {
 		Game().run();
 	}
-	//catch (const GameError& e) {
-	//	reportError(e.what());
-	//}
+	catch (const GameError& e) {
+		reportError(e.what());
+	}
 	catch (const exception& e) {
 		reportError(e.what());
 	}
-	// TODO: manejar excepciones
 	return 0;
 }

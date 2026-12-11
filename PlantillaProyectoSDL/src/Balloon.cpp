@@ -46,8 +46,17 @@ bool Balloon::update(float dt)
 	}
 	if (frame > texture->getNumColumns())
 	{
-		Reward* reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight()/2), 40, 20), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
-		getState()->addObject(reward);
+		getState()->random_rng(1, 10);
+		if (getState()->random_rng(1, 11) < 3) {
+			Reward* reward;
+			if (getState()->random_rng(1, 3)==1) {
+				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
+			}
+			else {
+				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::LEVEL_UP, game, playState);
+			}
+			getState()->addObject(reward);
+		}
 		getState()->reduceNumGlobos();
 		getState()->removeSceneObject(itScene);
 		return true;
