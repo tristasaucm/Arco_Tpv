@@ -1,6 +1,7 @@
 #pragma once
 #include "GameState.h"
 #include "rectangle.h"
+#include  <random>
 class Bow;
 class SceneObject;
 //class Bow;
@@ -14,6 +15,7 @@ public:
 	void cargaNivel(int);
 	bool checkCollision(Rectangle&);
 	using GameState::addObject;
+	int random_rng(int menor, int mayor);
 	void addObject(SceneObject* obj);
 	void render() const override;
 	bool update(float dt) override;
@@ -62,6 +64,9 @@ private:
 	int numFlechasActivas = 0;
 	Bow* bow;
 	GameObject* Hud;
+	std::random_device rd;
+	std::mt19937_64 gen;
+	float random;
 	void BalloonGeneration();
 	void ButterflyCreation();
 protected:
