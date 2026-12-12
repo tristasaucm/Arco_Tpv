@@ -2,7 +2,7 @@
 #include "game.h"
 #include "Button.h"
 #include "PlayState.h"
-EndState::EndState(Game* game, bool lose) {
+EndState::EndState(Game* game, bool lose){
 	this->game = game;
 	this->lose = lose;
 	//Escribimos el nivel

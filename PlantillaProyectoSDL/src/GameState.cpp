@@ -13,7 +13,7 @@ GameState::~GameState()
 bool GameState::update(float dt) {
 	for (auto it = gameObjects.begin(); it != gameObjects.end();)
 	{
-		if ((*it)->update(dt))
+		if (!(*it)->update(dt))
 		{
 			delete* it;
 			it = gameObjects.erase(it);
@@ -46,9 +46,9 @@ void GameState::addEventListener(EventHandler* event) {
 void GameState::addObject(GameObject* object) {
 	gameObjects.push_back(object);
 }
-GameState* GameState::getGame() {
+Game* GameState::getGame() const{
 	//TODO
-	return this;
+	return game;
 }
 
 void GameState::guardaPartida(string name)

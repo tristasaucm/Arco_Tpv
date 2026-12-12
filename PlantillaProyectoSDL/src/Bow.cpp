@@ -5,9 +5,9 @@
 #include "vector2D.h"
 #include "Arrow.h"
 #include "game.h"
-Bow::Bow(Rectangle posDim, int numArrows, Texture* texture, Game* game, PlayState* playstate) : SceneObject(playstate) {
+Bow::Bow(Rectangle posDim, int numArrows, Texture* texture, PlayState* playstate) : SceneObject(playstate) {
 	
-	this->game = game;
+	
 	this->numArrows = numArrows;
 	this->texture = texture;
 	this->posDim = posDim;
@@ -31,9 +31,9 @@ void Bow::render() const
             indicador.w = 20,
             indicador.h = 20
         };
-        if (getArrowSpeedM() >= 3) game->getTextures(game->BALLOON)->renderFrame(indicador, 1, 0);
-        else if (getArrowSpeedM() >= 2) game->getTextures(game->BALLOON)->renderFrame(indicador, 2, 0);
-        else game->getTextures(game->BALLOON)->renderFrame(indicador, 3, 0);
+        if (getArrowSpeedM() >= 3) state->getGame()->getTextures(state->getGame()->BALLOON)->renderFrame(indicador, 1, 0);
+        else if (getArrowSpeedM() >= 2) state->getGame()->getTextures(state->getGame()->BALLOON)->renderFrame(indicador, 2, 0);
+        else state->getGame()->getTextures(state->getGame()->BALLOON)->renderFrame(indicador, 3, 0);
     }
     // Render
     texture->renderFrame(posDim.to_sdl(), 0, frame);
@@ -64,7 +64,7 @@ bool Bow::update(float dt)
         Vector2D<> ajuste(0, 500.0f - posDim.getTopLeftCorner().getY());
         posDim.move(ajuste);
     }
-	return false;
+	return true;
 }
 void Bow::handleEvent(const SDL_Event& event) {
     if (event.type == SDL_EVENT_MOUSE_MOTION)
@@ -95,7 +95,7 @@ void Bow::handleEvent(const SDL_Event& event) {
             // Crear flecha
             float posArrowY = getYPos() - 6.0f; // Posicion de la flecha en el eje y
             float hSpeedM = getArrowSpeedM();   // Multiplicador de velocidad
-            Arrow* newArrow = new Arrow(Rectangle(Point2D<>(0.0f, posArrowY), 70, 21), Vector2D<float>(2 * hSpeedM, 0.0f),game->getTextures(game->ARROW), game, state);
+            Arrow* newArrow = new Arrow(Rectangle(Point2D<>(0.0f, posArrowY), 70, 21), Vector2D<float>(2 * hSpeedM, 0.0f),state->getGame()->getTextures(state->getGame()->ARROW), state);
             //Meter flecha en la lista de objetos
             playState->AumentaNumFlechas();
             playState->addObject(newArrow);

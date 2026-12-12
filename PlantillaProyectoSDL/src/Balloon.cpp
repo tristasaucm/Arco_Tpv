@@ -6,12 +6,11 @@
 #include "vector2D.h"
 using namespace std;
 
-Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture, Game* game,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
+Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
 {
 	this->texture = texture;
 	this->posAndDim = posAndDim;
 	this->speed = speed;
-	this->game = game;
 	this->color = color;
 }
 
@@ -50,16 +49,16 @@ bool Balloon::update(float dt)
 		if (getState()->random_rng(1, 11) < 3) {
 			Reward* reward;
 			if (getState()->random_rng(1, 3)==1) {
-				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::EXTRA_ARROWS, game, playState);
+				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), gameState->getGame()->getTextures(gameState->getGame()->REWARDS), Reward::EXTRA_ARROWS, playState);
 			}
 			else {
-				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), game->getTextures(game->REWARDS), Reward::LEVEL_UP, game, playState);
+				 reward = new Reward(Rectangle(Point2D<>(posAndDim.getTopLeftCorner().getX(), posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() / 2), 40, 20), Vector2D<float>(0.0f, 3), gameState->getGame()->getTextures(gameState->getGame()->REWARDS), Reward::LEVEL_UP, playState);
 			}
 			getState()->addObject(reward);
 		}
 		getState()->reduceNumGlobos();
 		getState()->removeSceneObject(itScene);
-		return true;
+		return false;
 	}
 
 	return ret;

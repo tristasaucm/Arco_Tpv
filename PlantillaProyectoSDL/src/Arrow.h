@@ -5,7 +5,7 @@ class Arrow : public MobileObject
 private:
 	//int globosExplotados = 0;
 public:
-	Arrow(Rectangle, Vector2D<>, Texture*, Game*,PlayState*);
+	Arrow(Rectangle, Vector2D<>, Texture*,PlayState*);
 
 	void render() const override;
 	// Devuelve true si se sale de la pantalla

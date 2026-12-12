@@ -20,7 +20,7 @@ bool SceneObject::hit(const Rectangle& Rect) {
 	return false;
 }
 PlayState* SceneObject::getState() {
-	return playState;
+	return static_cast<PlayState*>(gameState);
 }
 void SceneObject::setListIterator(std::list<SceneObject*>::iterator it) {
 	itScene = it;

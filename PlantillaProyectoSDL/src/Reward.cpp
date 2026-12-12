@@ -2,7 +2,7 @@
 #include "game.h"
 #include "PlayState.h"
 using namespace std;
-Reward::Reward(Rectangle posAndDim, Vector2D<> speed,Texture* texture,Type tipo, Game* game, PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
+Reward::Reward(Rectangle posAndDim, Vector2D<> speed,Texture* texture,Type tipo, PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
 {
 	this->tipo = tipo;
 	this->destroy = false;

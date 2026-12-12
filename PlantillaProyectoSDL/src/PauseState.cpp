@@ -2,9 +2,14 @@
 #include "PlayState.h"
 #include "game.h"
 #include "MainMenuState.h"
-PauseState::PauseState(Game* game) {
+
+PauseState::PauseState(Game* game,PlayState* playState){
 	this->game = game;
+	this->playState = playState;
 	// TODO: Poner una instantanea de fondo
+	fileDialog = new FileDialog(this, "../assets/");
+	fileDialog->addFilter("Partidas guardadas", "txt");
+	addObject(fileDialog);
 	// Crear los botones
 	Button* continueBtn = new Button(Rectangle(Point2D<>(400.0f, 100.0f), 200, 60), game->getTextures(game->TEXTOCONTINUAR), this);
 	continueBtn->connect([game]() {
@@ -13,14 +18,20 @@ PauseState::PauseState(Game* game) {
 	addObject(continueBtn);
 	addEventListener(continueBtn);
 	Button* GuardarBtn = new Button(Rectangle(Point2D<>(400.0f, 220.0f), 320, 60), game->getTextures(game->TEXTOGUARDARPARTIDA), this);
-	GuardarBtn->connect([game]() {
-		// game->popState();
+	GuardarBtn->connect([this]() {
+		fileDialog->saveFile([this](std::string path) {
+			this->playState->saveGame(path); 
 		});
+	});
 	addObject(GuardarBtn);
 	addEventListener(GuardarBtn);
 	Button* cargarBtn = new Button(Rectangle(Point2D<>(400.0f, 300.0f), 280, 60), game->getTextures(game->TEXTOCARGARPARTIDA), this);
-	cargarBtn->connect([game]() {
-		// game->popState();
+	cargarBtn->connect([this]() {
+		fileDialog->openFile([this](std::string path) {
+		this->playState->cargaPartida(path);
+		this->game->popState();
+		});
+		
 		});
 	addObject(cargarBtn);
 	addEventListener(cargarBtn);

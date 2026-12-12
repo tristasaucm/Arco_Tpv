@@ -34,16 +34,16 @@ PlayState::PlayState(Game* game) {
 	ButterflyCreation();
 	BalloonGeneration();
 	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), game, this);
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
 	// Empezamos en el nivel 1
 	this->level = 1;
-	// Cargamos el nivel 0
+	// Cargamos el nivel 1
 	cargaNivel(level);
 
-	InfoBar* infoBar = new InfoBar(this, game, thebow);
+	InfoBar* infoBar = new InfoBar(this, thebow);
 	//llama a la clase padre o hija
 	addObject(infoBar);
 }
@@ -112,7 +112,7 @@ bool PlayState::checkCollision(Rectangle& rect) {
 void PlayState::handleEvent(const SDL_Event& event) {
 	GameState::handleEvent(event);
 	if ((event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)) {
-		game->pushState(new PauseState(game));
+		game->pushState(new PauseState(game,this));
 	}
 }
 void PlayState::removeSceneObject(std::list<SceneObject*>::iterator it) {
@@ -128,7 +128,7 @@ void PlayState::ButterflyCreation() {
 	for (int i = 0; i < butterflies; i++) {
 		Rectangle posDim = Rectangle(Point2D<>(760.0f, 300.0f), 50, 50);
 		Vector2D<> speed = Point2D<>(2.0f, -3.0f);
-		Butterfly* butterfly = new Butterfly(posDim, speed, game->getTextures(game->BUTTERFLY),game, this);
+		Butterfly* butterfly = new Butterfly(posDim, speed, game->getTextures(game->BUTTERFLY), this);
 		addObject(butterfly);
 	}
 }
@@ -142,7 +142,7 @@ void PlayState::BalloonGeneration()
 
 		Rectangle posDim = Rectangle(Point2D<>(pos, 700.0f), 65.0f, 70.0f);
 		Vector2D<> speed = Point2D<>(0.0f, balSpeed + velRd(gen));
-		Balloon* bal = new Balloon(posDim, speed, col, game->getTextures(game->BALLOON), game, this);
+		Balloon* bal = new Balloon(posDim, speed, col, game->getTextures(game->BALLOON), this);
 
 		addObject(bal);
 		creacionGlobo = (int)SDL_GetTicks();
@@ -224,7 +224,7 @@ void PlayState::cargaPartida(string name)
 	int linea = 0;
 	try {
 
-		// clearLevel(); // Limpia y elimina todos los objetos cargados
+		clearLevel(); // Limpia y elimina todos los objetos cargados
 
 		// Antes de nada, crear el arco y la barra de información
 		//Crea el arco
@@ -232,12 +232,13 @@ void PlayState::cargaPartida(string name)
 		Rectangle Arco(posArco, 64.f, 64.f);
 		Vector2D<> velArco(0.f, 0.f);
 
-		bow = new Bow(Arco, 10, game->getTextures(Game::TextureName::BOW), game, this);
-
+		bow = new Bow(Arco, 10, game->getTextures(Game::TextureName::BOW), this);
+		//El bow tambien tiene que ser un event lisener para poder escuchar las acciones del teclado
 		addObject(bow);
+		addEventListener(bow);
 
 		//Crea la infobar
-		Hud = new InfoBar(this, game, bow);
+		Hud = new InfoBar(this, bow);
 
 		addObject(Hud);
 
@@ -260,7 +261,7 @@ void PlayState::cargaPartida(string name)
 				archivo >> x >> y >> velX;
 				Vector2D<> vel(velX, 0.f);
 				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
-				addObject(new Arrow(pos, vel, game->getTextures(Game::TextureName::ARROW), game, this));
+				addObject(new Arrow(pos, vel, game->getTextures(Game::TextureName::ARROW), this));
 			}
 			else if (etiqueta == "Balloon") {
 				float x, y, velY;
@@ -268,14 +269,14 @@ void PlayState::cargaPartida(string name)
 				archivo >> x >> y >> velY >> color;
 				Vector2D<> vel(0.f, velY);
 				Rectangle pos(Point2D<>{x, y}, 65, 70);
-				addObject(new Balloon(pos, vel, color, game->getTextures(Game::TextureName::BALLOON), game, this));
+				addObject(new Balloon(pos, vel, color, game->getTextures(Game::TextureName::BALLOON), this));
 			}
 			else if (etiqueta == "Butterfly") {
 				float x, y, velX, velY;
 				archivo >> x >> y >> velX >> velY;
 				Vector2D<> vel(velX, velY);
 				Rectangle pos(Point2D<>{x, y}, 50, 50);
-				addObject(new Butterfly(pos, vel, game->getTextures(Game::TextureName::BUTTERFLY), game, this));
+				addObject(new Butterfly(pos, vel, game->getTextures(Game::TextureName::BUTTERFLY), this));
 			}
 			else if (etiqueta == "Reward") {
 				float x, y, speedX, speedY;
@@ -284,10 +285,10 @@ void PlayState::cargaPartida(string name)
 				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
 				switch (type) {
 					case 0: 
-						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, game, this));
+						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
 						break;
 					case 1:
-						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, game, this));
+						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
 						break;
 				}
 			}
@@ -317,4 +318,29 @@ void PlayState::saveGame(const std::string& n) {
 	archivo << "Meta " << goal << endl;
 
 	archivo << "BGColor " <<bg_r << " " << bg_g << " " << bg_b << endl;
+}
+void PlayState::clearLevel() {
+
+	//Limpiamos lista de event handelers
+	while (eventHandlers.size() > 1) {
+		delete eventHandlers.back();
+		eventHandlers.pop_back();
+	}
+	// Se limpia la lista de game objects
+	while (gameObjects.size() > 1) {
+		delete gameObjects.back();
+		gameObjects.pop_back();
+	}
+
+	//Eliminamos el bow para que no se rompa al pertenecer a dos listas diferentes
+	if (bow != nullptr) {
+		eventHandlers.pop_back();
+		gameObjects.pop_back();
+		delete bow;
+	}
+
+	// Se reinician los valores de algunas variables
+	numGlobosGenerados = 0;
+	numFlechasActivas = 0;
+	points = 0;
 }

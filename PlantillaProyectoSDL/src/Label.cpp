@@ -8,7 +8,7 @@ Label::~Label() {
 
 }
 bool Label::update(float dt) {
-	return false;
+	return true;
 }
 void Label::render() const
 {

@@ -28,7 +28,7 @@ FileDialog::openFile(Callback cb)
 
 	SDL_ShowOpenFileDialog(&dialogCallback,
 	                       this,
-	                       game->getGame()->getWindow(),
+	                       gameState->getGame()->getWindow(),
 	                       filters.data(),
 	                       filters.size(),
 	                       lastPath.empty() ? nullptr : lastPath.c_str(),
@@ -42,7 +42,7 @@ FileDialog::saveFile(Callback cb)
 
 	SDL_ShowSaveFileDialog(&dialogCallback,
 	                       this,
-	                       game->getGame()->getWindow(),
+	                       gameState->getGame()->getWindow(),
 	                       filters.data(),
 	                       filters.size(),
 	                       lastPath.empty() ? nullptr : lastPath.c_str());

@@ -12,7 +12,7 @@ private:
 	int frame = 0;
 	void avanzaFrame();
 public:
-	Balloon(Rectangle, Vector2D<>, int, Texture*, Game*,PlayState* playState);
+	Balloon(Rectangle, Vector2D<>, int, Texture*,PlayState* playState);
 
 	void render() const override;
 	// Devuelve true si se sale de la pantalla

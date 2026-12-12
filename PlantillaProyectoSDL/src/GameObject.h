@@ -5,7 +5,6 @@ class GameState;
 class GameObject
 {
 protected:
-	Game* game;
 	GameState* gameState;
 
 public:

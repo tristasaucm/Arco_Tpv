@@ -5,15 +5,15 @@
 #include "PlayState.h"
 using namespace std;
 
-InfoBar::InfoBar(PlayState* gamestate,Game* game, Bow* bow):GameObject(gamestate)
+InfoBar::InfoBar(PlayState* gamestate, Bow* bow):GameObject(gamestate)
 {
-	this->game = game;
+	//this->game = game;
 	this->bow = bow;
 	this->gamestate = gamestate;
-	digitsTexture = game->getTextures(game->DIGITS);
-	lettersTexture = game->getTextures(game->REWARDS);
-	arrow2Texture = game->getTextures(game->ARROWSLEFT);
-	balloon = game->getTextures(game->BALLOON);
+	digitsTexture =	gameState->getGame()->getTextures(gameState->getGame()->DIGITS);
+	lettersTexture = gameState->getGame()->getTextures(gameState->getGame()->REWARDS);
+	arrow2Texture = gameState->getGame()->getTextures(gameState->getGame()->ARROWSLEFT);
+	balloon = gameState->getGame()->getTextures(gameState->getGame()->BALLOON);
 }
 // Renderiza un entero en la parte superior de la pantalla centrado en la xpos
 void InfoBar::RenderEnteros(int num, float xpos)const
@@ -78,8 +78,8 @@ void InfoBar::RenderPointsAndLevel(float xpos)const
 }
 void InfoBar::RenderPasoNivel()const
 {
-	float posX = game->WINDOW_WIDTH / 2;
-	float posY = game->WINDOW_HEIGHT / 2 - 30;
+	float posX = gamestate->getGame()->WINDOW_WIDTH / 2;
+	float posY = gamestate->getGame()->WINDOW_HEIGHT / 2 - 30;
 
 	// === S E T   L E B E L === (No hay V)
 	lettersTexture->renderFrame(SDL_FRect(posX - 345, posY, 72, 56), 3, frameLetras);
@@ -94,9 +94,9 @@ void InfoBar::RenderPasoNivel()const
 void InfoBar::render() const 
 {
 	// --- Render de puntuación
-	RenderPointsAndLevel(game->WINDOW_WIDTH/2);
+	RenderPointsAndLevel(gamestate->getGame()->WINDOW_WIDTH / 2);
 	// --- Render de Numero de Flechas
-	RenderNumFlechas(game->WINDOW_WIDTH - 30.0f);
+	RenderNumFlechas(gameState->getGame()->WINDOW_WIDTH - 30.0f);
 	// --- Render paso de nivel
 	if (gamestate->nivelCompletado()) RenderPasoNivel();
 }
@@ -111,5 +111,5 @@ bool InfoBar::update(float dt)
 	}
 	// Volver al primer frame de la animación
 	if (frameLetras > lettersTexture->getNumColumns() - 1) frameLetras = 0;
-	return false;
+	return true;
 }

@@ -10,12 +10,12 @@ uniform_real_distribution<float> velRdB(2, 4);
 uniform_real_distribution<float> velRdS(-4, 4);
 static constexpr int WINDOW_WIDTH = 800;
 static constexpr int WINDOW_HEIGHT = 600;
-Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
+Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
 {
 	this->texture = texture;
 	this->posAndDim = posAndDim;
 	this->speed = speed;
-	this->game = game;
+	//this->game = game;
 }
 bool Butterfly::update(float dt)
 {
@@ -23,7 +23,7 @@ bool Butterfly::update(float dt)
 	{
 		getState()->removeSceneObject(itScene); 
 		getState()->reduceNumButterflys();
-		return true; 
+		return false; 
 	}
 	posAndDim.move(speed);
 	// Si se sale de la pantalla
@@ -77,7 +77,7 @@ bool Butterfly::update(float dt)
 		else if (animation = 3) animation = 1;
 		frameAnimation = 0;
 	}
-	return false;
+	return true;
 }
 void Butterfly::render() const
 {

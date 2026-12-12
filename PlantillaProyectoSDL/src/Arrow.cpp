@@ -3,13 +3,13 @@
 #include "PlayState.h"
 using namespace std;
 
-Arrow::Arrow(Rectangle posAndDim, Vector2D<> speed, Texture* texture, Game* game,PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
+Arrow::Arrow(Rectangle posAndDim, Vector2D<> speed, Texture* texture,PlayState* playState): MobileObject(speed, posAndDim, texture, playState)
 {
    
     this->texture = texture;
     this->posAndDim = posAndDim;
     this->speed = speed;
-    this->game = game;
+    //this->game = game;
 }
 
 void Arrow::render()const
@@ -31,7 +31,7 @@ bool Arrow::update(float dt)
     {
         //getState()->removeSceneObject(itScene);
         getState()->reduceNumFlechas();
-        return true;
+        return false;
     }
 
     return ret;

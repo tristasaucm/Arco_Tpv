@@ -8,7 +8,7 @@ public:
 		LEVEL_UP,
 		EXTRA_ARROWS
 	};
-	Reward(Rectangle, Vector2D<>, Texture*,Type, Game*, PlayState*);
+	Reward(Rectangle, Vector2D<>, Texture*,Type, PlayState*);
 	void render() const override;
 	// Devuelve true si se sale de la pantalla
 	bool update(float dt) override;

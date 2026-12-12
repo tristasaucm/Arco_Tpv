@@ -15,7 +15,7 @@ bool MobileObject::update(float dt)
 	if (posAndDim.getTopLeftCorner().getX() > WINDOW_WIDTH || posAndDim.getTopLeftCorner().getY() + posAndDim.getHeight() < 0) 
 	{
 		getState()->removeSceneObject(itScene);
-		return true;
+		return false;
 	} 
-	else return false;
+	else return true;
 }

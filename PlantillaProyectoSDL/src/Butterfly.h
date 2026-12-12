@@ -10,7 +10,7 @@ private:
 	//Indica si la mariposa esta muerta
 	bool dead = false;
 public:
-	Butterfly(Rectangle, Vector2D<>, Texture*, Game*,PlayState* playState);
+	Butterfly(Rectangle, Vector2D<>, Texture*,PlayState*);
 	bool update(float dt) override;
 	void render() const override;
 	bool hit(const Rectangle&) override;

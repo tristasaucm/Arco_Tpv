@@ -17,7 +17,7 @@ private:
 	int frameLetras = 0;
 	float frameAnterior = 0;
 public:
-	InfoBar(PlayState*,Game*, Bow*);
+	InfoBar(PlayState*, Bow*);
 	void RenderEnteros(int, float)const;
 	void RenderNumFlechas(float )const;
 	void RenderPointsAndLevel(float)const;

@@ -23,6 +23,7 @@ public:
 	void handleEvent(const SDL_Event& event) override;
 	void removeSceneObject(list<SceneObject*>::iterator);
 	void reduceNumGlobos();
+	void clearLevel();
 	int getPoints() const;
 	int getBalPoints() const;
 	void Finpartida (bool) const;

@@ -17,11 +17,11 @@ public:
 	void cargaPartida(string);
 	void addEventListener(EventHandler* event);
 	void addObject(GameObject* object);
-	GameState* getGame();
+	Game* getGame() const;
 
-private:
+	
+protected:
 	list<GameObject*> gameObjects;
 	list<EventHandler*> eventHandlers;
-protected:
 	Game* game;
 };
