@@ -39,49 +39,31 @@ PlayState::PlayState(Game* game) {
 }
 PlayState::~PlayState() {
 }
-void PlayState::cargaNivel(int level)
-{
+void PlayState::cargaNivel(int level) {
 	// Abre el archivo
 	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt");
 	if (!archivo.is_open()) throw FileNotFoundError(to_string(level));
-
-	string clave;
-	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
-	bow = thebow;
-	addObject(thebow);
-	addEventListener(thebow);
-	//Creamos la barra
-	InfoBar* infoBar = new InfoBar(this, thebow);
-	addObject(infoBar);
+	bow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
+	Hud = new InfoBar(this, bow);
+	addObject(bow); addEventListener(bow); addObject(Hud);
 	int Numarrows = 0;
-	// Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
+	string clave;
 	while (archivo >> clave) {
-		if (clave == "bgcolor") {
-			archivo >> bg_r >> bg_g >> bg_b;
-		}
-		else if (clave == "arrows") {
-			archivo >> Numarrows;
-		}
-		else if (clave == "baldelay") {
-			archivo >> baldelay;
-		}
-		else if (clave == "balpoints") {
-			archivo >> balPoints;
-		}
-		else if (clave == "balspeed") {
-			archivo >> balSpeed;
-		}
-		else if (clave == "butterflies") {
-			archivo >> butterflies;
-		}
-		else if (clave == "goal") {
-			archivo >> goal;
-		}
+		if (clave == "bgcolor") archivo >> bg_r >> bg_g >> bg_b;
+
+		else if (clave == "arrows") archivo >> Numarrows;
+
+		else if (clave == "baldelay") archivo >> baldelay;
+
+		else if (clave == "balpoints") archivo >> balPoints;
+
+		else if (clave == "balspeed") archivo >> balSpeed;
+
+		else if (clave == "butterflies") archivo >> butterflies;
+
+		else if (clave == "goal") archivo >> goal;
 	}
 	archivo.close();// cerramos el archivo
-
-	// TODO: Cambiamos el numero de flechas
 	bow->setNumArrows(Numarrows);
 	ButterflyCreation();
 }
@@ -227,98 +209,45 @@ void PlayState::reducePuntuacion(int cant) {
 	if (points < 0) points = 0;
 }
 
-void PlayState::openSavedGame(string name)
-{
+void PlayState::openSavedGame(string name) {
 	ifstream archivo(name);
-
 	if (!archivo.is_open()) throw FileNotFoundError(name);
-
-	string etiqueta;
-
-	int linea = 0;
+	string etiqueta; int linea = 0;
 	try {
-
 		clearLevel(); // Limpia y elimina todos los objetos cargados
-		points = 0;
-		// Antes de nada, crear el arco y la barra de información
-		//Crea el arco
-		Point2D<> posArco(100.f, 300.f);
-		Rectangle Arco(posArco, 64.f, 64.f);
-
-		//Creamos el arco
-		Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
-		bow = thebow;
-		addObject(thebow);
-		addEventListener(thebow);
-
-		//Crea la infobar
+		bow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
 		Hud = new InfoBar(this, bow);
-
-		addObject(Hud);
-
-
+		addObject(bow); addEventListener(bow); addObject(Hud);
 		while (archivo >> etiqueta) {
 			linea++;
 			if (etiqueta == "Bow") {
-				float x, y, speed;
-				int flechas;
-				bool armed;
+				float x, y, speed; int flechas; bool armed;
 				archivo >> x >> y >> speed >> flechas >> armed;
-				if (bow != nullptr) {
-					bow->setPos(Point2D<>{x, y});
-					bow->setNumArrows(flechas);
-					bow->setCharged(armed);
-					bow->setSpeed(speed);
-				}
-			}
-			else if (etiqueta == "Arrow") {
-				float x, y, velX, velY;
+				bow->setPos(Point2D<>{x, y}); bow->setNumArrows(flechas); bow->setCharged(armed); bow->setSpeed(speed);
+			} else if (etiqueta == "Arrow") {
+				numFlechasActivas++; float x, y, velX, velY;
 				archivo >> x >> y >> velX >> velY;
-				Vector2D<> speed(velX, velY);
-				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
-				addObject(new Arrow (pos, speed, game->getTextures(Game::TextureName::ARROW), this));
-				numFlechasActivas++;
-			}
-			else if (etiqueta == "Balloon") {
-				float x, y, velY, velX;
-				int color;
+				addObject(new Arrow(Rectangle(Point2D<>(x, y), 64.f, 16.f), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::ARROW), this));
+			} else if (etiqueta == "Balloon") {
+				numGlobosGenerados++; float x, y, velY, velX; int color;
 				archivo >> x >> y >> velX >> velY >> color;
-				Vector2D<> speed(0.f, velY);
-				Rectangle pos(Point2D<>{x, y}, 65, 70);
-				addObject(new Balloon(pos, speed, color, game->getTextures(Game::TextureName::BALLOON), this));
-				numGlobosGenerados++;
-			}
-			else if (etiqueta == "Butterfly") {
+				addObject(new Balloon(Rectangle(Point2D<>(x, y), 65, 70), Vector2D<>(0.f, velY), color, game->getTextures(Game::TextureName::BALLOON), this));
+			} else if (etiqueta == "Butterfly") {
 				float x, y, velX, velY;
 				archivo >> x >> y >> velX >> velY;
-				Vector2D<> speed(velX, velY);
-				Rectangle pos(Point2D<>{x, y}, 50, 50);
-				addObject(new Butterfly(pos, speed, game->getTextures(Game::TextureName::BUTTERFLY), this));
-			}
-			else if (etiqueta == "Reward") {
-				float x, y, velX, velY;
-				int type;
+				addObject(new Butterfly(Rectangle(Point2D<>(x, y), 50, 50), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::BUTTERFLY), this));
+			} else if (etiqueta == "Reward") {
+				float x, y, velX, velY; int type;
 				archivo >> x >> y >> velX >> velY >> type;
-				Vector2D<> speed(velX, velY);
-				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f);
-				switch (type) {
-					case 0: 
-						addObject(new Reward(pos, speed, game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
-						break;
-					case 1:
-						addObject(new Reward(pos, speed, game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
-						break;
-				}
-			}
+				if (type == 0) addObject(new Reward(Rectangle(Point2D<>{x, y}, 32.f, 32.f), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
+				else addObject(new Reward(Rectangle(Point2D<>{x, y}, 32.f, 32.f), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
+			} 
 			else if (etiqueta == "Puntuacion") archivo >> points;
 			else if (etiqueta == "Meta") archivo >> goal;
 			else if (etiqueta == "BGColor") archivo >> bg_r >> bg_g >> bg_b;
 		}
 	}
-	catch (...) {
-
-		throw FileFortmarError(name, linea, "");
-	}
+	catch (...) { throw FileFortmarError(name, linea, ""); }
 }
 void PlayState::saveGame(const string path) {
 
