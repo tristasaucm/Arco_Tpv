@@ -71,12 +71,12 @@ Game::Game()
 }
 Game::~Game() 
 {
-	SDL_DestroyRenderer(renderer);
-	SDL_DestroyWindow(window);
 	//Liberamos la memoria que ocupan las texturas
 	for (size_t i = 0; i < textures.size(); i++) {
 		delete textures[i];
 	}
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
 }
 Game* Game::getGame() {
 	return this;
