@@ -355,5 +355,5 @@ void PlayState::clearLevel() {
 	// Reiniciamos los valores.
 	numGlobosGenerados = 0;
 	numFlechasActivas = 0;
-	//points = 0;
+	points = 0;
 }
