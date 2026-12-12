@@ -1,7 +1,7 @@
 #include "game.h"
 #include "MainMenuState.h"
 #include "GameError.h"
-
+using namespace std;
 using uint = unsigned int; // alias para el tipo unsigned int
 constexpr uint WIN_WIDTH = 800;
 constexpr uint WIN_HEIGHT = 600;
@@ -78,9 +78,6 @@ Game::~Game()
 	}
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
-}
-Game* Game::getGame() {
-	return this;
 }
 SDL_Window* Game::getWindow() {
 	return window;

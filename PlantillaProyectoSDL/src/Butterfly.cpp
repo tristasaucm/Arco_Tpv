@@ -3,8 +3,6 @@
 #include "PlayState.h"
 using namespace std;
 
-static constexpr int WINDOW_WIDTH = 800;
-static constexpr int WINDOW_HEIGHT = 600;
 Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
 {
 	this->texture = texture;
@@ -83,7 +81,6 @@ bool Butterfly::hit(const Rectangle& obj) {
 	if (hit && !dead) {
 		dead = true;
 		getState()->reducePuntuacion(10);
-		//game->reduceNumButterflys();
 		return true;
 	}
 	return hit;

@@ -6,7 +6,7 @@
 #include "vector2D.h"
 using namespace std;
 
-Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture,PlayState* playState) : color(color),MobileObject(speed, posAndDim, texture, playState)
+Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* texture,PlayState* playState) : MobileObject(speed, posAndDim, texture, playState),color(color)
 {
 	this->texture = texture;
 	this->posAndDim = posAndDim;

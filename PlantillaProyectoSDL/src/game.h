@@ -40,7 +40,6 @@ public:
 	};
 	Game();
 	~Game();
-	Game* getGame();
 	SDL_Window* getWindow();
 	SDL_Renderer* getRenderer();
 	Texture* getTextures(TextureName) const;

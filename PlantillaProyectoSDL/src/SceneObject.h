@@ -4,21 +4,20 @@
 #include "texture.h"
 #include <list>
 #include <fstream>
-using namespace std;
 class PlayState;
 class SceneObject : public GameObject
 {
 protected:
 	PlayState* getState();
-	list<SceneObject*>::iterator itScene;
+	std::list<SceneObject*>::iterator itScene;
 	void render() const override;
 	bool update(float delta)override;
 	PlayState* playState;
 public:
 	SceneObject(PlayState*);
 	~SceneObject();
-	void setListIterator(list<SceneObject*>::iterator it);
+	void setListIterator(std::list<SceneObject*>::iterator it);
 	virtual bool hit(const Rectangle&);
-	virtual void save(ostream& os) const = 0;
+	virtual void save(std::ostream& os) const = 0;
 };
 
