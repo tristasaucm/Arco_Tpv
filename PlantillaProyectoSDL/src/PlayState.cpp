@@ -17,8 +17,6 @@
 
 
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
-static constexpr int WINDOW_WIDTH = 800;
-static constexpr int WINDOW_HEIGHT = 600;
 PlayState::PlayState(Game* game) {
 	this->game = game;
 	this->butterflies = 4;
