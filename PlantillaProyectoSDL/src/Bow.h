@@ -4,7 +4,7 @@
 class Bow : public SceneObject , public EventHandler
 {
 public:
-	Bow(Rectangle, int, Texture*, PlayState*);
+	Bow(Rectangle, float, int, Texture*, PlayState*);
 	~Bow();
 	void render() const override;
 	bool update(float dt) override;
@@ -15,12 +15,14 @@ public:
 	void setNumArrows(int);
 	void setCharged(bool);
 	void setPos(Point2D<> punto);
+	void setSpeed(float);
 	void save(ostream& os) const;
 private:
 	PlayState* state;
 	Rectangle posDim;
 	Texture* texture;
 	Vector2D<> moveDir;
+	float speed;
 	int numArrows;
 	bool charged = false;
 	bool mouseMoved = false;

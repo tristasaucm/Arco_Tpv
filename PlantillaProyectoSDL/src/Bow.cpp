@@ -5,9 +5,9 @@
 #include "vector2D.h"
 #include "Arrow.h"
 #include "game.h"
-Bow::Bow(Rectangle posDim, int numArrows, Texture* texture, PlayState* playstate) : SceneObject(playstate) {
+Bow::Bow(Rectangle posDim, float speed, int numArrows, Texture* texture, PlayState* playstate) : SceneObject(playstate) {
 	
-	
+    this->speed = speed;
 	this->numArrows = numArrows;
 	this->texture = texture;
 	this->posDim = posDim;
@@ -42,7 +42,7 @@ void Bow::render() const
 bool Bow::update(float dt) 
 {
     // MOVIMIENTO
-    posDim.move(moveDir);
+    posDim.move(moveDir*speed);
     if (mouseMoved)
     {
         float bowCentre = getYPos();
@@ -72,16 +72,16 @@ void Bow::handleEvent(const SDL_Event& event) {
         mouseMoved = true;
         SDL_GetMouseState(nullptr, &mouseY);
         float bowCentre = getYPos();
-        if (bowCentre < mouseY) moveDir = Vector2D<>(0, 3);
-        else if (bowCentre > mouseY) moveDir = Vector2D<>(0, -3);
+        if (bowCentre < mouseY) moveDir = Vector2D<>(0, 1);
+        else if (bowCentre > mouseY) moveDir = Vector2D<>(0, -1);
     }
     else if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
     {
         // Anulamos el movimiento por el raton
         mouseMoved = false;
-        if (event.key.key == SDLK_UP && posDim.getTopLeftCorner().getY() > 0.0f) moveDir = Vector2D<>(0, -3);
+        if (event.key.key == SDLK_UP && posDim.getTopLeftCorner().getY() > 0.0f) moveDir = Vector2D<>(0, -1);
 
-        else if (event.key.key == SDLK_DOWN && posDim.getTopLeftCorner().getY() < 500.0f) moveDir = Vector2D<>(0, 3);
+        else if (event.key.key == SDLK_DOWN && posDim.getTopLeftCorner().getY() < 500.0f) moveDir = Vector2D<>(0, 1);
 
         else if ((event.key.key == SDLK_LEFT || event.button.button == SDL_BUTTON_LEFT) && !charged && numArrows > 0)
         {
@@ -95,7 +95,7 @@ void Bow::handleEvent(const SDL_Event& event) {
             // Crear flecha
             float posArrowY = getYPos() - 6.0f; // Posicion de la flecha en el eje y
             float hSpeedM = getArrowSpeedM();   // Multiplicador de velocidad
-            Arrow* newArrow = new Arrow(Rectangle(Point2D<>(0.0f, posArrowY), 70, 21), Vector2D<float>(3 * hSpeedM, 0.0f),state->getGame()->getTextures(state->getGame()->ARROW), state);
+            Arrow* newArrow = new Arrow(Rectangle(Point2D<>(0.0f, posArrowY), 70, 21), Vector2D<>(2 * hSpeedM, 0.0f),state->getGame()->getTextures(state->getGame()->ARROW), state);
             //Meter flecha en la lista de objetos
             playState->AumentaNumFlechas();
             playState->addObject(newArrow);
@@ -106,7 +106,10 @@ void Bow::handleEvent(const SDL_Event& event) {
 void Bow::save(ostream& archivo) const 
 {
     archivo << "Bow " << posDim.getTopLeftCorner().getX() << " " << posDim.getTopLeftCorner().getY() << " ";
-    archivo << numArrows << " " << charged << endl;
+    archivo << speed << " " << numArrows << " " << charged << endl;
+}
+void Bow::setSpeed(float newSpeed) {
+    this->speed = newSpeed;
 }
 float Bow::getYPos() const
 {

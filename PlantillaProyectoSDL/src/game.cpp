@@ -68,7 +68,6 @@ Game::Game()
 	}
 	exit = false;
 	pushState(new MainMenuState(this));
-	delta = (float)SDL_GetTicks();
 }
 Game::~Game() 
 {
@@ -94,16 +93,21 @@ Texture* Game::getTextures(TextureName text) const
 }
 void Game::run() 
 {
+	Uint32 lastTime = SDL_GetTicks();
 	while (!exit && !GameStateMachine::empty())
 	{
+		Uint32 currentTime = SDL_GetTicks();
 		// delta = Tiempo de ahora - Tiempo frame anterior
-		delta = (float)SDL_GetTicks() - delta;
+		float dt = (currentTime - lastTime) / 1000.0f;
+		lastTime = currentTime;
+
 		handleEvent();
-		update(delta);
+		update(dt);
 		render();
+
+		Uint32 frameTime = SDL_GetTicks() - currentTime;
 		// Esperar = Tiempo que debe pasar - Tiempo que ha pasado
-		SDL_Delay(FRAME_PERIOD - delta);
-		delta = (float)SDL_GetTicks();
+		if (frameTime < FRAME_PERIOD) SDL_Delay(FRAME_PERIOD - frameTime);
 	}
 }
 //Expandir los de Game state 

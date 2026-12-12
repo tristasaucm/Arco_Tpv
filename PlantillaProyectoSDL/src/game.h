@@ -59,7 +59,5 @@ private:
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
 	// Indica cuando se termino el juego
-	bool exit; 
-	// Diferencia de tiempo entre frames
-	float delta;
+	bool exit;
 };

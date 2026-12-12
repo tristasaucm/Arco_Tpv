@@ -34,7 +34,7 @@ PlayState::PlayState(Game* game) {
 	//ButterflyCreation();
 	BalloonGeneration();
 	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
@@ -52,12 +52,11 @@ void PlayState::cargaNivel(int level)
 {
 	// Abre el archivo
 	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt");
-	if (!archivo.is_open()) {
-		throw ios_base::failure("No se pudo abrir el archivo");
-	}
+	if (!archivo.is_open()) throw FileNotFoundError(to_string(level));
+
 	string clave;
 	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
@@ -256,7 +255,7 @@ void PlayState::openSavedGame(string name)
 		Rectangle Arco(posArco, 64.f, 64.f);
 
 		//Creamos el arco
-		Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
+		Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
 		bow = thebow;
 		addObject(thebow);
 		addEventListener(thebow);
@@ -270,14 +269,15 @@ void PlayState::openSavedGame(string name)
 		while (archivo >> etiqueta) {
 			linea++;
 			if (etiqueta == "Bow") {
-				float x, y;
+				float x, y, speed;
 				int flechas;
 				bool armed;
-				archivo >> x >> y >> flechas >> armed;
+				archivo >> x >> y >> speed >> flechas >> armed;
 				if (bow != nullptr) {
 					bow->setPos(Point2D<>{x, y});
 					bow->setNumArrows(flechas);
 					bow->setCharged(armed);
+					bow->setSpeed(speed);
 				}
 			}
 			else if (etiqueta == "Arrow") {
