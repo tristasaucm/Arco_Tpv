@@ -37,40 +37,29 @@ PlayState::PlayState(Game* game) {
 }
 PlayState::~PlayState() {
 }
-void PlayState::cargaNivel(int level)
-{
-	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt"); // Abre el archivo
+void PlayState::cargaNivel(int level) {
+	// Abre el archivo
+	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt");
 	if (!archivo.is_open()) throw FileNotFoundError(to_string(level));
-	string clave;
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);//Creamos el arco
-	bow = thebow;
-	addObject(thebow);
-	addEventListener(thebow);
-	InfoBar* infoBar = new InfoBar(this, thebow);//Creamos el hud
-	addObject(infoBar);
+	bow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
+	Hud = new InfoBar(this, bow);
+	addObject(bow); addEventListener(bow); addObject(Hud);
 	int Numarrows = 0;
-	while (archivo >> clave) { // Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
-		if (clave == "bgcolor") {
-			archivo >> bg_r >> bg_g >> bg_b;
-		}
-		else if (clave == "arrows") {
-			archivo >> Numarrows;
-		}
-		else if (clave == "baldelay") {
-			archivo >> baldelay;
-		}
-		else if (clave == "balpoints") {
-			archivo >> balPoints;
-		}
-		else if (clave == "balspeed") {
-			archivo >> balSpeed;
-		}
-		else if (clave == "butterflies") {
-			archivo >> butterflies;
-		}
-		else if (clave == "goal") {
-			archivo >> goal;
-		}
+	string clave;
+	while (archivo >> clave) {
+		if (clave == "bgcolor") archivo >> bg_r >> bg_g >> bg_b;
+
+		else if (clave == "arrows") archivo >> Numarrows;
+
+		else if (clave == "baldelay") archivo >> baldelay;
+
+		else if (clave == "balpoints") archivo >> balPoints;
+
+		else if (clave == "balspeed") archivo >> balSpeed;
+
+		else if (clave == "butterflies") archivo >> butterflies;
+
+		else if (clave == "goal") archivo >> goal;
 	}
 	archivo.close();// cerramos el archivo
 	bow->setNumArrows(Numarrows);
