@@ -37,7 +37,7 @@ bool Butterfly::update(float dt) {
 	if (frameAnimation < texture->getNumColumns() - 1) frameAnimation++;
 	else {frameAnimation = 0;
 		if (animation == 2) animation = 0;
-		else if (animation = 3) animation = 1;
+		else if (animation == 3) animation = 1;
 	} return true;
 }
 void Butterfly::render() const
