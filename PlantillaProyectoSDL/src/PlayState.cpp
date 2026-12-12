@@ -39,22 +39,17 @@ PlayState::~PlayState() {
 }
 void PlayState::cargaNivel(int level)
 {
-	// Abre el archivo
-	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt");
+	ifstream archivo(LEVEL_ROOT + to_string(level) + ".txt"); // Abre el archivo
 	if (!archivo.is_open()) throw FileNotFoundError(to_string(level));
-
 	string clave;
-	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);//Creamos el arco
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
-	//Creamos la barra
-	InfoBar* infoBar = new InfoBar(this, thebow);
+	InfoBar* infoBar = new InfoBar(this, thebow);//Creamos el hud
 	addObject(infoBar);
 	int Numarrows = 0;
-	// Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
-	while (archivo >> clave) {
+	while (archivo >> clave) { // Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
 		if (clave == "bgcolor") {
 			archivo >> bg_r >> bg_g >> bg_b;
 		}
@@ -78,8 +73,6 @@ void PlayState::cargaNivel(int level)
 		}
 	}
 	archivo.close();// cerramos el archivo
-
-	// TODO: Cambiamos el numero de flechas
 	bow->setNumArrows(Numarrows);
 	ButterflyCreation();
 }
@@ -261,12 +254,9 @@ void PlayState::openSavedGame(string name) {
 			else if (etiqueta == "Puntuacion") archivo >> points;
 			else if (etiqueta == "Meta") archivo >> goal;
 			else if (etiqueta == "BGColor") archivo >> bg_r >> bg_g >> bg_b;
-		}
-	}
+		}}
 	catch (...) {
-
-		throw FileFormatError(name, linea, "");
-	}
+		throw FileFormatError(name, linea, "");}
 }
 void PlayState::saveGame(const string path) {
 
