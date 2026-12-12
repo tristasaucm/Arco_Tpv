@@ -31,14 +31,13 @@ static constexpr int WINDOW_HEIGHT = 600;
 PlayState::PlayState(Game* game) {
 	this->game = game;
 	this->butterflies = 4;
-	ButterflyCreation();
+	//ButterflyCreation();
 	BalloonGeneration();
 	//Creamos el arco
 	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
 	bow = thebow;
 	addObject(thebow);
 	addEventListener(thebow);
-	// Empezamos en el nivel 1
 	this->level = 1;
 	// Cargamos el nivel 1
 	cargaNivel(level);
@@ -57,6 +56,14 @@ void PlayState::cargaNivel(int level)
 		throw ios_base::failure("No se pudo abrir el archivo");
 	}
 	string clave;
+	//Creamos el arco
+	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
+	bow = thebow;
+	addObject(thebow);
+	addEventListener(thebow);
+	//Creamos la barra
+	InfoBar* infoBar = new InfoBar(this, thebow);
+	addObject(infoBar);
 	int Numarrows = 0;
 	// Lee el archivo ignorando la primera línea de texto y guardando los datos numéricos
 	while (archivo >> clave) {
@@ -86,6 +93,7 @@ void PlayState::cargaNivel(int level)
 
 	// TODO: Cambiamos el numero de flechas
 	bow->setNumArrows(Numarrows);
+	ButterflyCreation();
 }
 //Expandir los de Game state 
 void PlayState::render() const{
@@ -94,7 +102,21 @@ void PlayState::render() const{
 }
 bool PlayState::update(float dt) {
 	bool  destroy =GameState::update(dt);
-	BalloonGeneration();
+	if (pasaNivel) {
+		clearLevel();
+		rewardNextLevel();
+		try {
+			cargaNivel(level);
+		}
+		catch (const FileNotFoundError& e) {
+			game->replaceState(new EndState(game, true,level - 1, points));
+		}
+		pasaNivel = false;
+	}
+	else {
+		BalloonGeneration();
+	}
+	
 	return destroy;
 }
 bool PlayState::checkCollision(Rectangle& rect) {
@@ -125,6 +147,8 @@ void PlayState::addObject(SceneObject* obj)
 	obj->setListIterator(std::prev(sceneObjects.end()));
 }
 void PlayState::ButterflyCreation() {
+
+
 	for (int i = 0; i < butterflies; i++) {
 		Rectangle posDim = Rectangle(Point2D<>(760.0f, 300.0f), 50, 50);
 		Vector2D<> speed = Point2D<>(2.0f, -3.0f);
@@ -191,7 +215,7 @@ void PlayState::rewardExtraArrows(int cant) {
 	bow->AumentaNumArrows(cant);
 }
 void PlayState::rewardNextLevel() {
-	level ++;
+	level++;
 }
 void PlayState::AumentaNumFlechas()
 {
@@ -225,7 +249,7 @@ void PlayState::openSavedGame(string name)
 	try {
 
 		clearLevel(); // Limpia y elimina todos los objetos cargados
-
+		points = 0;
 		// Antes de nada, crear el arco y la barra de información
 		//Crea el arco
 		Point2D<> posArco(100.f, 300.f);
@@ -328,8 +352,8 @@ void PlayState::clearLevel() {
 	}
 	bow = nullptr;
 	Hud = nullptr;
-	// 5. Reiniciamos los valores.
+	// Reiniciamos los valores.
 	numGlobosGenerados = 0;
 	numFlechasActivas = 0;
-	points = 0;
+	//points = 0;
 }
