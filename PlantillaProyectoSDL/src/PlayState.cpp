@@ -248,9 +248,12 @@ void PlayState::openSavedGame(string name) {
 		throw FileFormatError(name, linea, "");}
 }
 void PlayState::saveGame(const string path) {
-
-	ofstream archivo(path); 
-	if (!archivo.is_open()) throw FileNotFoundError(path);
+	string newPath = path;
+	if (newPath.size() < 4 || newPath.substr(newPath.size() - 4) != ".txt") {
+		newPath += ".txt";
+	}
+	ofstream archivo(newPath); 
+	if (!archivo.is_open()) throw FileNotFoundError(newPath);
 
 	for (SceneObject* obj: sceneObjects) {
 		obj->save(archivo);
