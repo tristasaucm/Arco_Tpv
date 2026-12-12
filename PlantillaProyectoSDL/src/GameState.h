@@ -4,7 +4,6 @@
 #include "EventHandeler.h"
 #include <SDL3_image/SDL_image.h>
 #include <string>
-using namespace std;
 class Game;
 class GameState
 {
@@ -19,7 +18,7 @@ public:
 
 	
 protected:
-	list<GameObject*> gameObjects;
-	list<EventHandler*> eventHandlers;
+	std::list<GameObject*> gameObjects;
+	std::list<EventHandler*> eventHandlers;
 	Game* game;
 };

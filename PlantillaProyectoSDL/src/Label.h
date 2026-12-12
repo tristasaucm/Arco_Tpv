@@ -10,7 +10,7 @@ public:
 	void changeColor(int, int, int);
 	void render() const override; 
 	bool update(float dt) override;
-	Rectangle Getpos();
+	Rectangle Getpos() const;
 
 protected:
 	SDL_Color color;

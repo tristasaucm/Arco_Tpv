@@ -9,7 +9,7 @@ public:
 	void render() const override;
 	bool update(float dt) override;
 	void handleEvent(const SDL_Event& event) override;
-	int getNumArrows();
+	int getNumArrows() const;
 	void AumentaNumArrows(int cant);
 	// Cambia el numero de flechas
 	void setNumArrows(int);

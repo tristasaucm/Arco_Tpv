@@ -14,7 +14,7 @@ void Label::render() const
 {
 	texture->render(position.to_sdl(), color);
 }
-Rectangle Label::Getpos() {
+Rectangle Label::Getpos() const{
 	return position;
 }
 void Label::changeColor(int red, int green, int blue) {

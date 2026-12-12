@@ -1,13 +1,8 @@
 #include "Butterfly.h"
 #include "game.h"
 #include "PlayState.h"
-#include <random>
 using namespace std;
 
-random_device rd1;
-mt19937 gen1(rd1());
-uniform_real_distribution<float> velRdB(2, 4);
-uniform_real_distribution<float> velRdS(-4, 4);
 static constexpr int WINDOW_WIDTH = 800;
 static constexpr int WINDOW_HEIGHT = 600;
 Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture,PlayState* playState):MobileObject(speed,posAndDim,texture,playState)
@@ -35,15 +30,15 @@ bool Butterfly::update(float dt)
 	if (saleDrch && speed.getX() > 0) {
 		animation = 2;
 		frameAnimation = 0;
-		speed = Point2D<>(-velRdB(gen1), velRdS(gen1));
+		speed = Point2D<>(-getState()->random_rng(2,4), getState()->random_rng(-4, 4));
 	}
 	else if (saleIzq && speed.getX() < 0) {
 		animation = 3;
 		frameAnimation = 0;
-		speed = Point2D<>(velRdB(gen1), velRdS(gen1));
+		speed = Point2D<>(getState()->random_rng(2, 4), getState()->random_rng(-4, 4));
 	}
 	if (saleArriba && speed.getY() < 0) {
-		float newSpeedX = velRdS(gen1);
+		float newSpeedX = getState()->random_rng(-4, 4);
 		if (speed.getX() < 0 && newSpeedX > 0) {
 			animation = 3;
 			frameAnimation = 0;
@@ -52,10 +47,10 @@ bool Butterfly::update(float dt)
 			animation = 2;
 			frameAnimation = 0;
 		}
-		speed = Point2D<>(newSpeedX, velRdB(gen1));
+		speed = Point2D<>(newSpeedX, getState()->random_rng(2, 4));
 	}
 	else if (saleAbajo && speed.getY() > 0) {
-		float newSpeedX = velRdS(gen1);
+		float newSpeedX = getState()->random_rng(-4, 4);
 		if (speed.getX() < 0 && newSpeedX > 0) {
 			animation = 3;
 			frameAnimation = 0;
@@ -64,7 +59,7 @@ bool Butterfly::update(float dt)
 			animation = 2;
 			frameAnimation = 0;
 		}
-		speed = Point2D<>(newSpeedX, -velRdB(gen1));
+		speed = Point2D<>(newSpeedX, -getState()->random_rng(2, 4));
 	}
 	// Animacion
 	if (animation != 2 && animation != 3) {

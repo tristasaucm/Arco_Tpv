@@ -5,6 +5,7 @@
 #include "vector2D.h"
 #include "Arrow.h"
 #include "game.h"
+using namespace std;
 Bow::Bow(Rectangle posDim, float speed, int numArrows, Texture* texture, PlayState* playstate) : SceneObject(playstate) {
 	
     this->speed = speed;
@@ -139,7 +140,7 @@ float Bow::getArrowSpeedM() const
     }
     return ASpeedM;
 }
-int Bow::getNumArrows() {
+int Bow::getNumArrows() const{
     return numArrows;
 }
 void Bow::AumentaNumArrows(int cant) {

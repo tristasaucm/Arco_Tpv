@@ -14,14 +14,14 @@ public:
 	PlayState(Game* game);
 	~PlayState();
 	void cargaNivel(int);
-	bool checkCollision(Rectangle&);
+	bool checkCollision( const Rectangle&);
 	using GameState::addObject;
 	int random_rng(int menor, int mayor);
 	void addObject(SceneObject* obj);
 	void render() const override;
 	bool update(float dt) override;
 	void handleEvent(const SDL_Event& event) override;
-	void removeSceneObject(list<SceneObject*>::iterator);
+	void removeSceneObject(std::list<SceneObject*>::iterator);
 	void reduceNumGlobos();
 	void clearLevel();
 	int getPoints() const;
@@ -76,6 +76,6 @@ private:
 protected:
 
 	//Bow* bow;
-	list<SceneObject*>::iterator itScene;
-	list<SceneObject*> sceneObjects;
+	std::list<SceneObject*>::iterator itScene;
+	std::list<SceneObject*> sceneObjects;
 };

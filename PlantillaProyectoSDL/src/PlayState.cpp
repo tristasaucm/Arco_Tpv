@@ -17,15 +17,6 @@
 
 
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
-// --- Generacion aleatorios
-random_device rd;
-mt19937 gen(rd());
-
-// Aqui se encuentran los valores entre los que se varia para el random de los globos
-uniform_int_distribution<int> colorRd(0, 6);
-uniform_int_distribution<int> PosRd(200, 700);
-uniform_real_distribution<float> velRd(-4, -2);
-
 static constexpr int WINDOW_WIDTH = 800;
 static constexpr int WINDOW_HEIGHT = 600;
 PlayState::PlayState(Game* game) {
@@ -118,7 +109,7 @@ bool PlayState::update(float dt) {
 	
 	return destroy;
 }
-bool PlayState::checkCollision(Rectangle& rect) {
+bool PlayState::checkCollision(const Rectangle& rect) {
 	bool collide = false;
 	for (auto obj = sceneObjects.begin(); obj != sceneObjects.end();)
 	{
@@ -160,11 +151,11 @@ void PlayState::BalloonGeneration()
 	// Genera globos seguidos con delay cuando haya menos de 10
 	if (numGlobosGenerados < 10 && SDL_GetTicks() - creacionGlobo > baldelay)
 	{
-		int col = colorRd(gen);
-		float pos = (float)PosRd(gen);
+		int col = random_rng(0,6);
+		float pos = random_rng(200,700);
 
 		Rectangle posDim = Rectangle(Point2D<>(pos, 700.0f), 65.0f, 70.0f);
-		Vector2D<> speed = Point2D<>(0.0f, balSpeed + velRd(gen));
+		Vector2D<> speed = Point2D<>(0.0f, balSpeed + random_rng(-4,-2));
 		Balloon* bal = new Balloon(posDim, speed, col, game->getTextures(game->BALLOON), this);
 
 		addObject(bal);
@@ -326,7 +317,7 @@ void PlayState::openSavedGame(string name)
 	}
 	catch (...) {
 
-		throw new FileFortmarError(name, linea, "");
+		throw FileFortmarError(name, linea, "");
 	}
 }
 void PlayState::saveGame(const string path) {

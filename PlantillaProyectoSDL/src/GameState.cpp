@@ -47,6 +47,5 @@ void GameState::addObject(GameObject* object) {
 	gameObjects.push_back(object);
 }
 Game* GameState::getGame() const{
-	//TODO
 	return game;
 }

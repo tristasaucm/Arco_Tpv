@@ -1,5 +1,6 @@
 #include "game.h"
 #include "MainMenuState.h"
+#include "GameError.h"
 
 using uint = unsigned int; // alias para el tipo unsigned int
 constexpr uint WIN_WIDTH = 800;
@@ -41,10 +42,10 @@ Game::Game()
 {
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
-		throw "SDL_Init: "s + SDL_GetError();
+		throw SDLError("SDL_Init: "s + SDL_GetError());
 
 	if (!SDL_CreateWindowAndRenderer(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, 0, &window, &renderer))
-		throw "window or renderer: "s + SDL_GetError();
+		throw SDLError("window or renderer: "s + SDL_GetError());
 
 	// Carga las texturas al inicio
 	try {
