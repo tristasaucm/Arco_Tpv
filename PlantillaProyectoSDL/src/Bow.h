@@ -8,7 +8,7 @@ public:
 	~Bow();
 	void render() const override;
 	bool update(float dt) override;
-	void handleEvent(const SDL_Event& event);
+	void handleEvent(const SDL_Event& event) override;
 	int getNumArrows();
 	void AumentaNumArrows(int cant);
 	// Cambia el numero de flechas
@@ -16,7 +16,7 @@ public:
 	void setCharged(bool);
 	void setPos(Point2D<> punto);
 	void setSpeed(float);
-	void save(ostream& os) const;
+	void save(ostream& os) const override;
 private:
 	PlayState* state;
 	Rectangle posDim;

@@ -11,7 +11,6 @@ Balloon::Balloon(Rectangle posAndDim, Vector2D<> speed, int color, Texture* text
 	this->texture = texture;
 	this->posAndDim = posAndDim;
 	this->speed = speed;
-	this->color = color;
 }
 
 void Balloon::avanzaFrame()

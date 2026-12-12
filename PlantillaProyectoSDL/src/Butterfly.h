@@ -14,5 +14,5 @@ public:
 	bool update(float dt) override;
 	void render() const override;
 	bool hit(const Rectangle&) override;
-	void save(ostream& os) const;
+	void save(ostream& os) const override;
 };

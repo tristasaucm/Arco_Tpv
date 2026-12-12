@@ -78,8 +78,8 @@ void InfoBar::RenderPointsAndLevel(float xpos)const
 }
 void InfoBar::RenderPasoNivel()const
 {
-	float posX = gamestate->getGame()->WINDOW_WIDTH / 2;
-	float posY = gamestate->getGame()->WINDOW_HEIGHT / 2 - 30;
+	float posX = Game::WINDOW_WIDTH / 2;
+	float posY = Game::WINDOW_HEIGHT / 2 - 30;
 
 	// === S E T   L E B E L === (No hay V)
 	lettersTexture->renderFrame(SDL_FRect(posX - 345, posY, 72, 56), 3, frameLetras);
@@ -94,9 +94,9 @@ void InfoBar::RenderPasoNivel()const
 void InfoBar::render() const 
 {
 	// --- Render de puntuación
-	RenderPointsAndLevel(gamestate->getGame()->WINDOW_WIDTH / 2);
+	RenderPointsAndLevel(Game::WINDOW_WIDTH / 2);
 	// --- Render de Numero de Flechas
-	RenderNumFlechas(gameState->getGame()->WINDOW_WIDTH - 30.0f);
+	RenderNumFlechas(Game::WINDOW_WIDTH - 30.0f);
 	// --- Render paso de nivel
 	if (gamestate->nivelCompletado()) RenderPasoNivel();
 }

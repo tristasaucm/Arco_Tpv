@@ -11,9 +11,9 @@ public:
 
 	MainMenuState(Game*);
 	~MainMenuState();
-	FileDialog* fileDialog;
+	
 
 
 private:
-	// Indica cuando se termino el juego
+	FileDialog* fileDialog;
 };
