@@ -39,8 +39,8 @@ public:
 	void reducePuntuacion(int);
 	void rewardExtraArrows(int);
 	void rewardNextLevel();
-	void cargaPartida(std::string);
-	void saveGame(const std::string& n);
+	void openSavedGame(std::string);
+	void saveGame(const std::string n);
 private:
 	//LLeva el numero de mariposas
 	int butterflies = 0;
@@ -70,7 +70,7 @@ private:
 	GameObject* Hud;
 	std::random_device rd;
 	std::mt19937_64 gen;
-	float random;
+	int random;
 	void BalloonGeneration();
 	void ButterflyCreation();
 protected:

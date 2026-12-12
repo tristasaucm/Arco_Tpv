@@ -37,7 +37,9 @@ bool Reward::hit(const Rectangle& obj) {
 }
 
 void Reward::save(ostream& archivo) const {
-	archivo << "Arrow " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getX() << speed.getY();
+	archivo << "Reward ";
+	archivo << posAndDim.getTopLeftCorner().getX() << " " << posAndDim.getTopLeftCorner().getY() << " ";
+	archivo << speed.getX() << " " << speed.getY() << " ";
 	if (tipo == Reward::EXTRA_ARROWS) {
 		archivo << 0 << endl;
 	}

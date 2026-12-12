@@ -29,7 +29,7 @@ MainMenuState::MainMenuState(Game* game)
 	cargarBtn->connect([this,game]() {
 		fileDialog->openFile([game](std::string path) {
 			PlayState* loadedGame = new PlayState(game);
-			loadedGame->cargaPartida(path);
+			loadedGame->openSavedGame(path);
 			game->replaceState(loadedGame);
 			});
 		});

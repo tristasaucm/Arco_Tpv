@@ -50,31 +50,3 @@ Game* GameState::getGame() const{
 	//TODO
 	return game;
 }
-
-void GameState::guardaPartida(string name)
-{
-    try
-    {
-        ofstream file(name);
-
-        file.exceptions(ios::failbit | ios::badbit);
-
-        // Guardamos el nivel
-        // file << nivel << '\n';
-
-        // Guardamos el numero de flechas
-        // file << arco.getArrows() << '\n';
-
-        // Guardamos todos los objetos
-        for (GameObject* obj : gameObjects)
-        {
-            // file << Tipo << Rectangulo << velocidad << '\n';
-        }
-
-        file.close();
-    }
-    catch (const ios_base::failure& e)
-    {
-        cerr << "Error al guardar la partida" << '\n';
-    }
-}

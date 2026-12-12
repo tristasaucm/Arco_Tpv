@@ -13,8 +13,6 @@ public:
 	virtual bool update(float dt);
 	virtual void render() const;
 	virtual void handleEvent(const SDL_Event& event);
-	void guardaPartida(string);
-	void cargaPartida(string);
 	void addEventListener(EventHandler* event);
 	void addObject(GameObject* object);
 	Game* getGame() const;

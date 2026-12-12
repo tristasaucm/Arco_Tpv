@@ -10,8 +10,9 @@
 #include "GameState.h"
 
 FileDialog::FileDialog(GameState* game, std::string basePath)
-  : GameObject(game)
-  , lastPath(basePath)
+	: GameObject(game)
+	, lastPath(basePath)
+	, ready(false)
 {
 }
 

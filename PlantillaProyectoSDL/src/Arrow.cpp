@@ -43,7 +43,9 @@ Rectangle Arrow::getPunta()const
 }
 void Arrow::save(ostream& archivo) const
 {
-    archivo << "Arrow " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getX() << endl;
+    archivo << "Arrow ";
+    archivo << posAndDim.getTopLeftCorner().getX() << " " << posAndDim.getTopLeftCorner().getY() << " ";
+    archivo << speed.getX() << " " << speed.getY() << endl;
 }
 //int Arrow::GetCombo()const
 //{

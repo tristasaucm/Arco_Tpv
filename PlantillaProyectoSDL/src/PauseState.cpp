@@ -28,7 +28,7 @@ PauseState::PauseState(Game* game,PlayState* playState){
 	Button* cargarBtn = new Button(Rectangle(Point2D<>(400.0f, 300.0f), 280, 60), game->getTextures(game->TEXTOCARGARPARTIDA), this);
 	cargarBtn->connect([this]() {
 		fileDialog->openFile([this](std::string path) {
-		this->playState->cargaPartida(path);
+		this->playState->openSavedGame(path);
 		this->game->popState();
 		});
 		

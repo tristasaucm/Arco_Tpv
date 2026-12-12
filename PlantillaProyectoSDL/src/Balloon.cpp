@@ -78,5 +78,7 @@ bool Balloon::hit(const Rectangle& obj)
 
 void Balloon::save(ostream& archivo) const 
 {
-	archivo << "Balloon " << posAndDim.getTopLeftCorner().getX() << posAndDim.getTopLeftCorner().getY() << speed.getY() << color << endl;
+	archivo << "Balloon ";
+	archivo << posAndDim.getTopLeftCorner().getX() << " " << posAndDim.getTopLeftCorner().getY() << " ";
+	archivo << speed.getX() << " " << speed.getY() << " " << color << endl;
 }

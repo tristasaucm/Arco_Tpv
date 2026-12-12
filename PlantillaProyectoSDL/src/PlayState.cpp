@@ -170,7 +170,7 @@ int PlayState::getBalPoints() const {
 }
 void PlayState::Finpartida(bool perder) const
 {
-	game->pushState(new EndState(game,perder));
+	game->pushState(new EndState(game,perder, points, level));
 }
 int PlayState::getLevel() const
 {
@@ -213,7 +213,7 @@ void PlayState::reducePuntuacion(int cant) {
 	if (points < 0) points = 0;
 }
 
-void PlayState::cargaPartida(string name)
+void PlayState::openSavedGame(string name)
 {
 	ifstream archivo(name);
 
@@ -230,12 +230,12 @@ void PlayState::cargaPartida(string name)
 		//Crea el arco
 		Point2D<> posArco(100.f, 300.f);
 		Rectangle Arco(posArco, 64.f, 64.f);
-		Vector2D<> velArco(0.f, 0.f);
 
-		bow = new Bow(Arco, 10, game->getTextures(Game::TextureName::BOW), this);
-		//El bow tambien tiene que ser un event lisener para poder escuchar las acciones del teclado
-		addObject(bow);
-		addEventListener(bow);
+		//Creamos el arco
+		Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 10, game->getTextures(game->BOW), this);
+		bow = thebow;
+		addObject(thebow);
+		addEventListener(thebow);
 
 		//Crea la infobar
 		Hud = new InfoBar(this, bow);
@@ -257,38 +257,41 @@ void PlayState::cargaPartida(string name)
 				}
 			}
 			else if (etiqueta == "Arrow") {
-				float x, y, velX;
-				archivo >> x >> y >> velX;
-				Vector2D<> vel(velX, 0.f);
+				float x, y, velX, velY;
+				archivo >> x >> y >> velX >> velY;
+				Vector2D<> speed(velX, velY);
 				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
-				addObject(new Arrow(pos, vel, game->getTextures(Game::TextureName::ARROW), this));
+				addObject(new Arrow (pos, speed, game->getTextures(Game::TextureName::ARROW), this));
+				numFlechasActivas++;
 			}
 			else if (etiqueta == "Balloon") {
-				float x, y, velY;
+				float x, y, velY, velX;
 				int color;
-				archivo >> x >> y >> velY >> color;
-				Vector2D<> vel(0.f, velY);
+				archivo >> x >> y >> velX >> velY >> color;
+				Vector2D<> speed(0.f, velY);
 				Rectangle pos(Point2D<>{x, y}, 65, 70);
-				addObject(new Balloon(pos, vel, color, game->getTextures(Game::TextureName::BALLOON), this));
+				addObject(new Balloon(pos, speed, color, game->getTextures(Game::TextureName::BALLOON), this));
+				numGlobosGenerados++;
 			}
 			else if (etiqueta == "Butterfly") {
 				float x, y, velX, velY;
 				archivo >> x >> y >> velX >> velY;
-				Vector2D<> vel(velX, velY);
+				Vector2D<> speed(velX, velY);
 				Rectangle pos(Point2D<>{x, y}, 50, 50);
-				addObject(new Butterfly(pos, vel, game->getTextures(Game::TextureName::BUTTERFLY), this));
+				addObject(new Butterfly(pos, speed, game->getTextures(Game::TextureName::BUTTERFLY), this));
 			}
 			else if (etiqueta == "Reward") {
-				float x, y, speedX, speedY;
+				float x, y, velX, velY;
 				int type;
-				archivo >> x >> y >> speedX >> speedY >> type;
-				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
+				archivo >> x >> y >> velX >> velY >> type;
+				Vector2D<> speed(velX, velY);
+				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f);
 				switch (type) {
 					case 0: 
-						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
+						addObject(new Reward(pos, speed, game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
 						break;
 					case 1:
-						addObject(new Reward(pos, Vector2D<>(speedX, speedY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
+						addObject(new Reward(pos, speed, game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
 						break;
 				}
 			}
@@ -302,14 +305,10 @@ void PlayState::cargaPartida(string name)
 		throw new FileFortmarError(name, linea, "");
 	}
 }
-void PlayState::saveGame(const std::string& n) {
+void PlayState::saveGame(const string path) {
 
-	std::string path = n;
-	if (path.size() < 4 || path.substr(path.size() - 4) != ".txt") {
-		path += ".txt";
-	}
-
-	std::ofstream archivo(path);
+	ofstream archivo(path); 
+	if (!archivo.is_open()) throw FileNotFoundError(path);
 
 	for (SceneObject* obj: sceneObjects) {
 		obj->save(archivo);
@@ -320,26 +319,16 @@ void PlayState::saveGame(const std::string& n) {
 	archivo << "BGColor " <<bg_r << " " << bg_g << " " << bg_b << endl;
 }
 void PlayState::clearLevel() {
-
-	//Limpiamos lista de event handelers
-	while (eventHandlers.size() > 1) {
-		delete eventHandlers.back();
-		eventHandlers.pop_back();
+	eventHandlers.clear();
+	sceneObjects.clear();
+	while (!gameObjects.empty()) {
+		GameObject* obj = gameObjects.front();
+		gameObjects.pop_front();
+		delete obj;
 	}
-	// Se limpia la lista de game objects
-	while (gameObjects.size() > 1) {
-		delete gameObjects.back();
-		gameObjects.pop_back();
-	}
-
-	//Eliminamos el bow para que no se rompa al pertenecer a dos listas diferentes
-	if (bow != nullptr) {
-		eventHandlers.pop_back();
-		gameObjects.pop_back();
-		delete bow;
-	}
-
-	// Se reinician los valores de algunas variables
+	bow = nullptr;
+	Hud = nullptr;
+	// 5. Reiniciamos los valores.
 	numGlobosGenerados = 0;
 	numFlechasActivas = 0;
 	points = 0;
