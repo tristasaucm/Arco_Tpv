@@ -19,21 +19,9 @@ using namespace std;
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 PlayState::PlayState(Game* game) {
 	this->game = game;
-	this->butterflies = 4;
-	//ButterflyCreation();
-	BalloonGeneration();
-	//Creamos el arco
-	Bow* thebow = new Bow(Rectangle(Point2D<>(0.0f, 250.0f), 70, 100), 3.5f, 10, game->getTextures(game->BOW), this);
-	bow = thebow;
-	addObject(thebow);
-	addEventListener(thebow);
-	this->level = 1;
 	// Cargamos el nivel 1
+	this->level = 1;
 	cargaNivel(level);
-
-	InfoBar* infoBar = new InfoBar(this, thebow);
-	//llama a la clase padre o hija
-	addObject(infoBar);
 }
 PlayState::~PlayState() {
 }
@@ -64,6 +52,7 @@ void PlayState::cargaNivel(int level) {
 	archivo.close();// cerramos el archivo
 	bow->setNumArrows(Numarrows);
 	ButterflyCreation();
+	BalloonGeneration();
 }
 //Expandir los de Game state 
 void PlayState::render() const{
