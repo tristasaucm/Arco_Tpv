@@ -13,7 +13,7 @@ Butterfly::Butterfly(Rectangle posAndDim, Vector2D<> speed, Texture* texture,Pla
 bool Butterfly::update(float dt) {
 	if (dead) { getState()->removeSceneObject(itScene); getState()->reduceNumButterflys(); return false; }
 	posAndDim.move(speed);
-	if (posAndDim.getTopLeftCorner().getX() > (playState->getGame()->WINDOW_WIDTH - posAndDim.getWidth()) && speed.getX() > 0) {
+	if (posAndDim.getTopLeftCorner().getX() > (Game::WINDOW_WIDTH - posAndDim.getWidth()) && speed.getX() > 0) {
 		speed = Point2D<>(-getState()->random_rng(2,4), getState()->random_rng(-4, 4));
 		animation = 2; frameAnimation = 0;
 	} else if (posAndDim.getTopLeftCorner().getX() < 0 && speed.getX() < 0) {
@@ -25,7 +25,7 @@ bool Butterfly::update(float dt) {
 		if (speed.getX() < 0 && newSpeedX > 0) { animation = 3; frameAnimation = 0; }
 		else if (speed.getX() > 0 && newSpeedX < 0) { animation = 2; frameAnimation = 0; }
 		speed = Point2D<>(newSpeedX, getState()->random_rng(2, 4));
-	} else if (posAndDim.getTopLeftCorner().getY() > (playState->getGame()->WINDOW_HEIGHT - posAndDim.getHeight()) && speed.getY() > 0) {
+	} else if (posAndDim.getTopLeftCorner().getY() > (Game::WINDOW_HEIGHT - posAndDim.getHeight()) && speed.getY() > 0) {
 		float newSpeedX = getState()->random_rng(-4, 4);
 		if (speed.getX() < 0 && newSpeedX > 0) {animation = 3; frameAnimation = 0;}
 		else if (speed.getX() > 0 && newSpeedX < 0) {animation = 2; frameAnimation = 0;}

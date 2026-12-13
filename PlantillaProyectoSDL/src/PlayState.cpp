@@ -228,13 +228,11 @@ void PlayState::openSavedGame(string name) {
 				archivo >> x >> y >> velX >> velY >> type;
 				if (type == 0) addObject(new Reward(Rectangle(Point2D<>{x, y}, 32.f, 32.f), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::EXTRA_ARROWS, this));
 				else addObject(new Reward(Rectangle(Point2D<>{x, y}, 32.f, 32.f), Vector2D<>(velX, velY), game->getTextures(Game::TextureName::REWARDS), Reward::Type::LEVEL_UP, this));
-			} 
-			else if (etiqueta == "Puntuacion") archivo >> points;
+			} else if (etiqueta == "Puntuacion") archivo >> points;
 			else if (etiqueta == "Meta") archivo >> goal;
 			else if (etiqueta == "BGColor") archivo >> bg_r >> bg_g >> bg_b;
-		}}
-	catch (...) {
-		throw FileFormatError(name, linea, "");}
+		}
+	}catch (...) { throw FileFormatError(name, linea, "");}
 }
 void PlayState::saveGame(const string path) {
 	string newPath = path;
